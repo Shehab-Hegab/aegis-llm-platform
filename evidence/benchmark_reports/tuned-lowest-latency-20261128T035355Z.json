@@ -1,24 +1,24 @@
 {
-  "run_id": "cc9a86e2",
-  "label": "baseline-highest-capability",
+  "run_id": "a95eb10c",
+  "label": "tuned-lowest-latency",
   "arguments": {
     "url": "http://127.0.0.1:8011",
     "api_key": "aegis-sandbox-demo",
     "requests": 40,
     "concurrency": 4,
-    "strategy": "highest_capability",
+    "strategy": "lowest_latency",
     "classification": "PUBLIC",
     "timeout": 15.0,
-    "label": "baseline-highest-capability",
+    "label": "tuned-lowest-latency",
     "output_dir": "H:\\My-Companies\\SDG-Group\\aegis-llm-platform\\evidence\\benchmark_reports"
   },
   "system": {
-    "timestamp_utc": "2026-11-28T03:13:11.300346+00:00",
+    "timestamp_utc": "2026-11-28T03:53:55.197888+00:00",
     "python": "3.11.9",
     "platform": "Windows-10-10.0.26300-SP0",
     "cpu_logical_cores": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
     "gpu": "not detected",
-    "git_commit": "",
+    "git_commit": "b0231c3",
     "profile": "LOCAL_MOCK \u2014 inference is simulated; HTTP + orchestration timings are real"
   },
   "summary": {
@@ -26,20 +26,20 @@
     "successful": 40,
     "failed": 0,
     "error_rate": 0.0,
-    "wall_clock_seconds": 0.195,
-    "requests_per_second": 205.591,
+    "wall_clock_seconds": 0.157,
+    "requests_per_second": 254.1,
     "latency_ms": {
-      "min": 8.322,
-      "mean": 17.804,
-      "p50": 13.534,
-      "p90": 34.147,
-      "p95": 48.99,
-      "p99": 51.797,
-      "max": 52.709
+      "min": 8.361,
+      "mean": 13.977,
+      "p50": 13.714,
+      "p90": 17.385,
+      "p95": 18.688,
+      "p99": 27.971,
+      "max": 33.544
     },
     "input_tokens": 1024,
     "output_tokens": 856,
-    "tokens_per_second": 9662.78,
+    "tokens_per_second": 11942.7,
     "fallback_count": 0,
     "model_distribution": {
       "mock-echo": 40
@@ -48,33 +48,9 @@
   },
   "samples": [
     {
-      "index": 0,
-      "status": 200,
-      "latency_ms": 32.544,
-      "model": "mock-echo",
-      "environment": "MOCK",
-      "simulated": true,
-      "fallback_used": false,
-      "reason_code": "",
-      "input_tokens": 11,
-      "output_tokens": 21
-    },
-    {
-      "index": 1,
-      "status": 200,
-      "latency_ms": 20.734,
-      "model": "mock-echo",
-      "environment": "MOCK",
-      "simulated": true,
-      "fallback_used": false,
-      "reason_code": "",
-      "input_tokens": 11,
-      "output_tokens": 21
-    },
-    {
       "index": 2,
       "status": 200,
-      "latency_ms": 21.613,
+      "latency_ms": 18.56,
       "model": "mock-echo",
       "environment": "MOCK",
       "simulated": true,
@@ -84,33 +60,9 @@
       "output_tokens": 21
     },
     {
-      "index": 3,
+      "index": 1,
       "status": 200,
-      "latency_ms": 22.208,
-      "model": "mock-echo",
-      "environment": "MOCK",
-      "simulated": true,
-      "fallback_used": false,
-      "reason_code": "",
-      "input_tokens": 48,
-      "output_tokens": 22
-    },
-    {
-      "index": 4,
-      "status": 200,
-      "latency_ms": 10.804,
-      "model": "mock-echo",
-      "environment": "MOCK",
-      "simulated": true,
-      "fallback_used": false,
-      "reason_code": "",
-      "input_tokens": 50,
-      "output_tokens": 22
-    },
-    {
-      "index": 5,
-      "status": 200,
-      "latency_ms": 14.07,
+      "latency_ms": 19.255,
       "model": "mock-echo",
       "environment": "MOCK",
       "simulated": true,
@@ -120,9 +72,57 @@
       "output_tokens": 21
     },
     {
+      "index": 3,
+      "status": 200,
+      "latency_ms": 18.658,
+      "model": "mock-echo",
+      "environment": "MOCK",
+      "simulated": true,
+      "fallback_used": false,
+      "reason_code": "",
+      "input_tokens": 48,
+      "output_tokens": 22
+    },
+    {
+      "index": 0,
+      "status": 200,
+      "latency_ms": 33.544,
+      "model": "mock-echo",
+      "environment": "MOCK",
+      "simulated": true,
+      "fallback_used": false,
+      "reason_code": "",
+      "input_tokens": 11,
+      "output_tokens": 21
+    },
+    {
+      "index": 5,
+      "status": 200,
+      "latency_ms": 12.667,
+      "model": "mock-echo",
+      "environment": "MOCK",
+      "simulated": true,
+      "fallback_used": false,
+      "reason_code": "",
+      "input_tokens": 11,
+      "output_tokens": 21
+    },
+    {
+      "index": 4,
+      "status": 200,
+      "latency_ms": 13.928,
+      "model": "mock-echo",
+      "environment": "MOCK",
+      "simulated": true,
+      "fallback_used": false,
+      "reason_code": "",
+      "input_tokens": 50,
+      "output_tokens": 22
+    },
+    {
       "index": 7,
       "status": 200,
-      "latency_ms": 12.474,
+      "latency_ms": 14.674,
       "model": "mock-echo",
       "environment": "MOCK",
       "simulated": true,
@@ -134,7 +134,7 @@
     {
       "index": 6,
       "status": 200,
-      "latency_ms": 52.709,
+      "latency_ms": 15.268,
       "model": "mock-echo",
       "environment": "MOCK",
       "simulated": true,
@@ -144,21 +144,21 @@
       "output_tokens": 21
     },
     {
-      "index": 8,
+      "index": 10,
       "status": 200,
-      "latency_ms": 48.917,
+      "latency_ms": 10.948,
       "model": "mock-echo",
       "environment": "MOCK",
       "simulated": true,
       "fallback_used": false,
       "reason_code": "",
-      "input_tokens": 48,
-      "output_tokens": 22
+      "input_tokens": 11,
+      "output_tokens": 21
     },
     {
       "index": 9,
       "status": 200,
-      "latency_ms": 48.569,
+      "latency_ms": 14.728,
       "model": "mock-echo",
       "environment": "MOCK",
       "simulated": true,
@@ -168,21 +168,21 @@
       "output_tokens": 22
     },
     {
-      "index": 10,
+      "index": 8,
       "status": 200,
-      "latency_ms": 50.371,
+      "latency_ms": 15.652,
       "model": "mock-echo",
       "environment": "MOCK",
       "simulated": true,
       "fallback_used": false,
       "reason_code": "",
-      "input_tokens": 11,
-      "output_tokens": 21
+      "input_tokens": 48,
+      "output_tokens": 22
     },
     {
       "index": 11,
       "status": 200,
-      "latency_ms": 14.31,
+      "latency_ms": 13.348,
       "model": "mock-echo",
       "environment": "MOCK",
       "simulated": true,
@@ -194,7 +194,7 @@
     {
       "index": 12,
       "status": 200,
-      "latency_ms": 12.332,
+      "latency_ms": 12.657,
       "model": "mock-echo",
       "environment": "MOCK",
       "simulated": true,
@@ -204,33 +204,9 @@
       "output_tokens": 21
     },
     {
-      "index": 13,
-      "status": 200,
-      "latency_ms": 12.768,
-      "model": "mock-echo",
-      "environment": "MOCK",
-      "simulated": true,
-      "fallback_used": false,
-      "reason_code": "",
-      "input_tokens": 48,
-      "output_tokens": 22
-    },
-    {
-      "index": 14,
-      "status": 200,
-      "latency_ms": 12.518,
-      "model": "mock-echo",
-      "environment": "MOCK",
-      "simulated": true,
-      "fallback_used": false,
-      "reason_code": "",
-      "input_tokens": 50,
-      "output_tokens": 22
-    },
-    {
       "index": 15,
       "status": 200,
-      "latency_ms": 13.245,
+      "latency_ms": 11.525,
       "model": "mock-echo",
       "environment": "MOCK",
       "simulated": true,
@@ -240,9 +216,33 @@
       "output_tokens": 21
     },
     {
+      "index": 14,
+      "status": 200,
+      "latency_ms": 14.119,
+      "model": "mock-echo",
+      "environment": "MOCK",
+      "simulated": true,
+      "fallback_used": false,
+      "reason_code": "",
+      "input_tokens": 50,
+      "output_tokens": 22
+    },
+    {
+      "index": 13,
+      "status": 200,
+      "latency_ms": 14.91,
+      "model": "mock-echo",
+      "environment": "MOCK",
+      "simulated": true,
+      "fallback_used": false,
+      "reason_code": "",
+      "input_tokens": 48,
+      "output_tokens": 22
+    },
+    {
       "index": 16,
       "status": 200,
-      "latency_ms": 13.9,
+      "latency_ms": 8.879,
       "model": "mock-echo",
       "environment": "MOCK",
       "simulated": true,
@@ -254,7 +254,7 @@
     {
       "index": 17,
       "status": 200,
-      "latency_ms": 13.543,
+      "latency_ms": 11.863,
       "model": "mock-echo",
       "environment": "MOCK",
       "simulated": true,
@@ -264,9 +264,21 @@
       "output_tokens": 21
     },
     {
+      "index": 19,
+      "status": 200,
+      "latency_ms": 14.842,
+      "model": "mock-echo",
+      "environment": "MOCK",
+      "simulated": true,
+      "fallback_used": false,
+      "reason_code": "",
+      "input_tokens": 50,
+      "output_tokens": 22
+    },
+    {
       "index": 18,
       "status": 200,
-      "latency_ms": 13.249,
+      "latency_ms": 15.932,
       "model": "mock-echo",
       "environment": "MOCK",
       "simulated": true,
@@ -278,7 +290,7 @@
     {
       "index": 20,
       "status": 200,
-      "latency_ms": 10.886,
+      "latency_ms": 14.444,
       "model": "mock-echo",
       "environment": "MOCK",
       "simulated": true,
@@ -288,21 +300,9 @@
       "output_tokens": 21
     },
     {
-      "index": 19,
-      "status": 200,
-      "latency_ms": 15.685,
-      "model": "mock-echo",
-      "environment": "MOCK",
-      "simulated": true,
-      "fallback_used": false,
-      "reason_code": "",
-      "input_tokens": 50,
-      "output_tokens": 22
-    },
-    {
       "index": 21,
       "status": 200,
-      "latency_ms": 14.239,
+      "latency_ms": 11.589,
       "model": "mock-echo",
       "environment": "MOCK",
       "simulated": true,
@@ -314,7 +314,7 @@
     {
       "index": 22,
       "status": 200,
-      "latency_ms": 12.788,
+      "latency_ms": 13.915,
       "model": "mock-echo",
       "environment": "MOCK",
       "simulated": true,
@@ -324,33 +324,9 @@
       "output_tokens": 21
     },
     {
-      "index": 24,
+      "index": 25,
       "status": 200,
-      "latency_ms": 9.84,
-      "model": "mock-echo",
-      "environment": "MOCK",
-      "simulated": true,
-      "fallback_used": false,
-      "reason_code": "",
-      "input_tokens": 50,
-      "output_tokens": 22
-    },
-    {
-      "index": 23,
-      "status": 200,
-      "latency_ms": 12.411,
-      "model": "mock-echo",
-      "environment": "MOCK",
-      "simulated": true,
-      "fallback_used": false,
-      "reason_code": "",
-      "input_tokens": 48,
-      "output_tokens": 22
-    },
-    {
-      "index": 26,
-      "status": 200,
-      "latency_ms": 11.37,
+      "latency_ms": 10.231,
       "model": "mock-echo",
       "environment": "MOCK",
       "simulated": true,
@@ -360,9 +336,45 @@
       "output_tokens": 21
     },
     {
-      "index": 25,
+      "index": 23,
       "status": 200,
-      "latency_ms": 13.526,
+      "latency_ms": 17.254,
+      "model": "mock-echo",
+      "environment": "MOCK",
+      "simulated": true,
+      "fallback_used": false,
+      "reason_code": "",
+      "input_tokens": 48,
+      "output_tokens": 22
+    },
+    {
+      "index": 24,
+      "status": 200,
+      "latency_ms": 15.427,
+      "model": "mock-echo",
+      "environment": "MOCK",
+      "simulated": true,
+      "fallback_used": false,
+      "reason_code": "",
+      "input_tokens": 50,
+      "output_tokens": 22
+    },
+    {
+      "index": 27,
+      "status": 200,
+      "latency_ms": 11.392,
+      "model": "mock-echo",
+      "environment": "MOCK",
+      "simulated": true,
+      "fallback_used": false,
+      "reason_code": "",
+      "input_tokens": 8,
+      "output_tokens": 21
+    },
+    {
+      "index": 26,
+      "status": 200,
+      "latency_ms": 15.217,
       "model": "mock-echo",
       "environment": "MOCK",
       "simulated": true,
@@ -374,7 +386,7 @@
     {
       "index": 28,
       "status": 200,
-      "latency_ms": 13.546,
+      "latency_ms": 12.467,
       "model": "mock-echo",
       "environment": "MOCK",
       "simulated": true,
@@ -384,21 +396,33 @@
       "output_tokens": 22
     },
     {
-      "index": 27,
+      "index": 29,
       "status": 200,
-      "latency_ms": 15.46,
+      "latency_ms": 13.514,
       "model": "mock-echo",
       "environment": "MOCK",
       "simulated": true,
       "fallback_used": false,
       "reason_code": "",
-      "input_tokens": 8,
+      "input_tokens": 50,
+      "output_tokens": 22
+    },
+    {
+      "index": 31,
+      "status": 200,
+      "latency_ms": 12.046,
+      "model": "mock-echo",
+      "environment": "MOCK",
+      "simulated": true,
+      "fallback_used": false,
+      "reason_code": "",
+      "input_tokens": 11,
       "output_tokens": 21
     },
     {
       "index": 30,
       "status": 200,
-      "latency_ms": 13.176,
+      "latency_ms": 14.708,
       "model": "mock-echo",
       "environment": "MOCK",
       "simulated": true,
@@ -408,45 +432,21 @@
       "output_tokens": 21
     },
     {
-      "index": 29,
-      "status": 200,
-      "latency_ms": 15.697,
-      "model": "mock-echo",
-      "environment": "MOCK",
-      "simulated": true,
-      "fallback_used": false,
-      "reason_code": "",
-      "input_tokens": 50,
-      "output_tokens": 22
-    },
-    {
       "index": 32,
       "status": 200,
-      "latency_ms": 10.341,
+      "latency_ms": 13.206,
       "model": "mock-echo",
       "environment": "MOCK",
       "simulated": true,
       "fallback_used": false,
       "reason_code": "",
       "input_tokens": 8,
-      "output_tokens": 21
-    },
-    {
-      "index": 31,
-      "status": 200,
-      "latency_ms": 13.023,
-      "model": "mock-echo",
-      "environment": "MOCK",
-      "simulated": true,
-      "fallback_used": false,
-      "reason_code": "",
-      "input_tokens": 11,
       "output_tokens": 21
     },
     {
       "index": 33,
       "status": 200,
-      "latency_ms": 12.186,
+      "latency_ms": 12.184,
       "model": "mock-echo",
       "environment": "MOCK",
       "simulated": true,
@@ -456,9 +456,21 @@
       "output_tokens": 22
     },
     {
+      "index": 35,
+      "status": 200,
+      "latency_ms": 9.885,
+      "model": "mock-echo",
+      "environment": "MOCK",
+      "simulated": true,
+      "fallback_used": false,
+      "reason_code": "",
+      "input_tokens": 11,
+      "output_tokens": 21
+    },
+    {
       "index": 34,
       "status": 200,
-      "latency_ms": 15.387,
+      "latency_ms": 12.814,
       "model": "mock-echo",
       "environment": "MOCK",
       "simulated": true,
@@ -468,33 +480,9 @@
       "output_tokens": 22
     },
     {
-      "index": 35,
-      "status": 200,
-      "latency_ms": 15.018,
-      "model": "mock-echo",
-      "environment": "MOCK",
-      "simulated": true,
-      "fallback_used": false,
-      "reason_code": "",
-      "input_tokens": 11,
-      "output_tokens": 21
-    },
-    {
-      "index": 36,
-      "status": 200,
-      "latency_ms": 15.163,
-      "model": "mock-echo",
-      "environment": "MOCK",
-      "simulated": true,
-      "fallback_used": false,
-      "reason_code": "",
-      "input_tokens": 11,
-      "output_tokens": 21
-    },
-    {
       "index": 37,
       "status": 200,
-      "latency_ms": 11.775,
+      "latency_ms": 10.552,
       "model": "mock-echo",
       "environment": "MOCK",
       "simulated": true,
@@ -504,27 +492,39 @@
       "output_tokens": 21
     },
     {
-      "index": 39,
+      "index": 36,
       "status": 200,
-      "latency_ms": 8.322,
+      "latency_ms": 14.443,
       "model": "mock-echo",
       "environment": "MOCK",
       "simulated": true,
       "fallback_used": false,
       "reason_code": "",
-      "input_tokens": 50,
-      "output_tokens": 22
+      "input_tokens": 11,
+      "output_tokens": 21
     },
     {
       "index": 38,
       "status": 200,
-      "latency_ms": 11.441,
+      "latency_ms": 9.461,
       "model": "mock-echo",
       "environment": "MOCK",
       "simulated": true,
       "fallback_used": false,
       "reason_code": "",
       "input_tokens": 48,
+      "output_tokens": 22
+    },
+    {
+      "index": 39,
+      "status": 200,
+      "latency_ms": 8.361,
+      "model": "mock-echo",
+      "environment": "MOCK",
+      "simulated": true,
+      "fallback_used": false,
+      "reason_code": "",
+      "input_tokens": 50,
       "output_tokens": 22
     }
   ],

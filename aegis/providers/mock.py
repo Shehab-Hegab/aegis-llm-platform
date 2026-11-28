@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import time
 from dataclasses import dataclass
+from typing import Any
 
 from ..domain import CompletionRequest, ModelRecord
 from .base import Provider, ProviderError, ProviderResponse, estimate_tokens
@@ -38,6 +39,8 @@ class MockProvider(Provider):
         valid = {"none", "timeout", "rate_limit", "error", "capacity"}
         if mode not in valid:
             raise ValueError(f"invalid failure mode: {mode}")
+        if calls < 0 or extra_latency_ms < 0:
+            raise ValueError("calls and extra_latency_ms must be non-negative")
         self._failures[model_id] = MockFailure(mode, calls, extra_latency_ms)
 
     def clear(self, model_id: str | None = None) -> None:
@@ -54,6 +57,15 @@ class MockProvider(Provider):
                 "extra_latency_ms": f.extra_latency_ms,
             }
             for mid, f in self._failures.items()
+        }
+
+    def health(self) -> dict[str, Any]:
+        active = self.state()
+        return {
+            "provider": self.name,
+            "status": "DEGRADED" if active else "UP",
+            "injected_failures": active,
+            "note": "Deterministic local simulation; no network or GPU.",
         }
 
     def complete(self, request: CompletionRequest, model: ModelRecord) -> ProviderResponse:

@@ -25,6 +25,11 @@ async function api(path, options = {}) {
 
 function tag(text, kind = '') { return `<span class="tag ${kind}">${text}</span>`; }
 function esc(v) { return String(v ?? '').replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function formatCost(value) {
+  if (value === 0) return '0';
+  if (value < 0.000001) return value.toExponential(2);
+  return value.toFixed(6);
+}
 
 function setTab(tab) {
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
@@ -57,7 +62,7 @@ async function loadOverview() {
     ['Approved models', health.approved_count + ' / ' + health.model_count],
     ['Requests recorded', success.toFixed(0)],
     ['Policy decisions', (vals['aegis_policy_decisions_total'] || 0).toFixed(0)],
-    ['Estimated cost (USD)', (vals['aegis_estimated_cost_usd_total'] || 0).toFixed(6)],
+    ['Estimated cost (USD)', formatCost(vals['aegis_estimated_cost_usd_total'] || 0)],
     ['Fallbacks', (vals['aegis_fallbacks_total'] || 0).toFixed(0)],
     ['Demo keys active', health.demo_keys_active ? 'YES — lab only' : 'no'],
   ].map(([label, value]) => `<div class="card"><div class="label">${label}</div><div class="value">${esc(value)}</div></div>`).join('');
@@ -122,8 +127,17 @@ async function loadBenchmarks() {
   try {
     const data = await api('/benchmarks');
     if (!data.count) { $('bench-list').textContent = 'No benchmark data yet — run benchmarks/runner.py and refresh.'; return; }
-    const rows = await Promise.all(data.reports.map(r => api('/evidence/' + r).catch(() => null)));
-    $('bench-list').innerHTML = data.reports.map((r, i) => `<div class="card" style="margin-bottom:10px"><strong>${esc(r)}</strong><pre class="small">${esc(JSON.stringify(rows[i] || 'report file not served via API', null, 2).slice(0, 1200))}</pre></div>`).join('');
+    $('bench-list').innerHTML = data.reports.map((r) => {
+      const s = r.summary || {};
+      const lat = s.latency_ms || {};
+      return `<div class="card" style="margin-bottom:10px">
+        <strong>${esc(r.name)}</strong>
+        <div class="muted small">${esc(r.label || '')} · ${esc(r.system?.timestamp_utc || '')}</div>
+        <div>Requests: ${esc(s.requests ?? '?')} · Success: ${esc(s.successful ?? '?')}/${esc(s.requests ?? '?')} · p50: ${esc(lat.p50 ?? '?')} ms · p95: ${esc(lat.p95 ?? '?')} ms · RPS: ${esc(s.requests_per_second ?? '?')}</div>
+        <div class="muted small">${esc(r.system?.profile || 'profile not recorded')}</div>
+        ${r.error ? `<div class="tag err">${esc(r.error)}</div>` : ''}
+      </div>`;
+    }).join('');
   } catch (e) { $('bench-list').textContent = 'No benchmark data yet (' + e.message + ')'; }
 }
 

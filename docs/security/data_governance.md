@@ -28,6 +28,13 @@ This is an engineering demonstration, not legal advice. Policies live in
 5. Audit events store prompt fingerprints, not text. Metric labels never include
    prompts, user IDs or request IDs.
 
+## API note
+
+`POST /policy/evaluate` accepts a `tenant_id` field for form compatibility, but
+it is **ignored**. The tenant always comes from the authenticated `X-API-Key`;
+a caller cannot switch tenants by editing the request body. This is covered by
+`test_body_tenant_cannot_override_api_key_tenant`.
+
 ## Reason codes
 
 `INVALID_CLASSIFICATION`, `UNKNOWN_TENANT`, `TENANT_CLASS_DENIED`,

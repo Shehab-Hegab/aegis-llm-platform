@@ -13,7 +13,7 @@ Aegis instance. Nothing is hand-drawn or invented.
 | `evidence/screenshots/04-routing-playground-public.png` | Real PUBLIC decision and completion response |
 | `evidence/screenshots/05-policy-simulator.png` | Live `/policy/evaluate` response from the Policy Simulator |
 | `evidence/screenshots/06-reliability-lab.png` | Live failure-injection and circuit-breaker state |
-| `evidence/screenshots/07-benchmark-center.png` | Benchmark Center reading real report files (or explicit "No benchmark data yet") |
+| `evidence/screenshots/07-benchmark-center.png` | Benchmark Center rendering structured summaries returned by `/benchmarks` |
 | `evidence/screenshots/08-gpu-planner.png` | Live VRAM/KV-cache estimate from `/gpu/estimate` |
 
 Method recorded in `evidence/screenshots/index.json`.
@@ -22,10 +22,10 @@ Method recorded in `evidence/screenshots/index.json`.
 
 | File | Content |
 | --- | --- |
-| `evidence/benchmark_reports/baseline-highest-capability-20261128T031311Z.json` | 40 requests, concurrency 4, p50 13.534 ms, p95 48.99 ms, 205.591 RPS, 40/40 success |
-| `evidence/benchmark_reports/baseline-highest-capability-20261128T031311Z.csv` | Per-request samples for that run |
-| `evidence/benchmark_reports/tuned-lowest-latency-20261128T031315Z.json` | 40 requests, concurrency 4, p50 13.302 ms, p95 18.611 ms, 255.985 RPS, 40/40 success |
-| `evidence/benchmark_reports/tuned-lowest-latency-20261128T031315Z.csv` | Per-request samples for that run |
+| `evidence/benchmark_reports/baseline-highest-capability-20261128T035351Z.json` | 40 requests, concurrency 4, p50 13.738 ms, p95 36.475 ms, 227.967 RPS, 40/40 success |
+| `evidence/benchmark_reports/baseline-highest-capability-20261128T035351Z.csv` | Per-request samples for that run |
+| `evidence/benchmark_reports/tuned-lowest-latency-20261128T035355Z.json` | 40 requests, concurrency 4, p50 13.714 ms, p95 18.688 ms, 254.1 RPS, 40/40 success |
+| `evidence/benchmark_reports/tuned-lowest-latency-20261128T035355Z.csv` | Per-request samples for that run |
 
 Each JSON includes `system` metadata (Python, platform, GPU, git commit, timestamp),
 `summary`, `samples`, and a `limitations` block stating that inference was simulated.
@@ -38,8 +38,9 @@ Each JSON includes `system` metadata (Python, platform, GPU, git commit, timesta
 
 ## Test and validation reports
 
-- `evidence/test_reports/pytest.txt` — 65 passed
-- `evidence/test_reports/ruff.txt`, `evidence/test_reports/mypy.txt`
+- `evidence/test_reports/pytest.txt` — 87 passed, 89% coverage
+- `evidence/test_reports/ruff.txt`, `evidence/test_reports/mypy.txt`, `evidence/test_reports/bandit.txt`
+- `docs/quality/qa_report.md` — 17 reproduced defects, fixes and regression tests
 - `evidence/validation.txt` — 18 checks passed, 0 failed
 - `evidence/demo_run.json` — 6/6 deterministic demo scenarios passed (public, internal,
   confidential, restricted blocked, restricted enclave, safe fallback)

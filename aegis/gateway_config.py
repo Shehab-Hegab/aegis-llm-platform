@@ -12,6 +12,7 @@ to bypass data-residency rules.
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import yaml
@@ -30,13 +31,14 @@ def build_config(registry: ModelRegistry) -> dict[str, object]:
     model_list: list[dict[str, object]] = []
     for model in registry.list(approved_only=True, enabled_only=True):
         upstream = "openai/" + model.model_id
+        safe_id = re.sub(r"[^A-Za-z0-9]", "_", model.model_id).upper()
         model_list.append(
             {
                 "model_name": model.model_id,
                 "litellm_params": {
                     "model": upstream,
-                    "api_base": f"os.environ/AEGIS_UPSTREAM_BASE__{model.model_id.upper().replace('-', '_')}",
-                    "api_key": f"os.environ/AEGIS_UPSTREAM_KEY__{model.model_id.upper().replace('-', '_')}",
+                    "api_base": f"os.environ/AEGIS_UPSTREAM_BASE__{safe_id}",
+                    "api_key": f"os.environ/AEGIS_UPSTREAM_KEY__{safe_id}",
                     "max_tokens": model.maximum_context_length,
                     "tags": [model.deployment_environment.value.lower(), "aegis-governed"],
                 },

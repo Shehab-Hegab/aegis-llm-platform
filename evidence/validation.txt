@@ -14,5 +14,5 @@ PASS exists:docs/interview/honest_project_scope.md
 PASS exists:evidence/benchmark_reports
 PASS exists:evidence/test_reports
 PASS real benchmark reports exist (2 found)
-PASS report has samples:baseline-highest-capability-20261128T031311Z.json
-PASS report has samples:tuned-lowest-latency-20261128T031315Z.json
+PASS report has samples:baseline-highest-capability-20261128T035351Z.json
+PASS report has samples:tuned-lowest-latency-20261128T035355Z.json

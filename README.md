@@ -164,11 +164,11 @@ rendering requires Docker (not available on the assessment host).
 
 | Run | Requests | Success | p50 | p95 | RPS | Inference |
 | --- | --- | --- | --- | --- | --- | --- |
-| baseline — `highest_capability` | 40 | 40/40 | 13.53 ms | 48.99 ms | 205.6 | simulated |
-| tuned — `lowest_latency` | 40 | 40/40 | 13.30 ms | 18.61 ms | 256.0 | simulated |
+| baseline — `highest_capability` | 40 | 40/40 | 13.74 ms | 36.48 ms | 228.0 | simulated |
+| tuned — `lowest_latency` | 40 | 40/40 | 13.71 ms | 18.69 ms | 254.1 | simulated |
 
 Conditions: local HTTP API on Windows 11, Python 3.11, concurrency 4, 40 requests,
-deterministic mock providers. The tuned configuration reduces p95 by ~62% by
+deterministic mock providers. The tuned configuration reduces p95 by ~49% by
 selecting a lower-latency eligible deployment. This measures orchestration and
 HTTP behaviour, **not** real model generation. Per-request samples are committed.
 
@@ -188,8 +188,10 @@ python -m mypy aegis --ignore-missing-imports
 python scripts/validate_repo.py
 ```
 
-Latest local results: **65 passed**, ruff clean, mypy clean (19 files), validation
-18/18, pytest log at `evidence/test_reports/pytest.txt`.
+Latest local results: **87 passed** (89% coverage), ruff clean, mypy clean
+(19 files), bandit clean, validation 18/18. Full logs in `evidence/test_reports/`.
+The second-pass bug hunt and all 17 fixed defects are documented in
+`docs/quality/qa_report.md`.
 
 ## 14. Known limitations / honest scope
 
@@ -221,7 +223,8 @@ Full separation of claims: `docs/interview/honest_project_scope.md`.
 
 `docs/architecture/` · `docs/security/` · `docs/gpu/` · `docs/operations/` ·
 `docs/decisions/` (ADRs) · `docs/interview/` · `docs/research/` (upstream recon +
-source-material analysis) · `docs/implementation_status.md` · `docs/evidence_index.md`.
+source-material analysis) · `docs/quality/qa_report.md` ·
+`docs/implementation_status.md` · `docs/evidence_index.md`.
 
 ## 17. Roadmap
 

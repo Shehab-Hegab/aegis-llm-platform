@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import time
 import uuid
 from collections import defaultdict, deque
@@ -57,13 +58,14 @@ class Platform:
         self._rate_windows: dict[str, deque[float]] = defaultdict(deque)
         write_config(self.registry, paths["litellm_config"])
 
-    def check_rate_limit(self, key: str) -> None:
+    def check_rate_limit(self, principal_key: ApiKey) -> None:
         now = time.monotonic()
-        window = self._rate_windows[key]
+        window = self._rate_windows[principal_key.key]
         while window and now - window[0] > 60.0:
             window.popleft()
         if len(window) >= self.settings.rate_limit_per_minute:
-            self.metrics.inc("aegis_rate_limit_rejections_total", {"tenant": key})
+            # Label with the tenant, never with the raw API key.
+            self.metrics.inc("aegis_rate_limit_rejections_total", {"tenant": principal_key.tenant})
             raise HTTPException(status_code=429, detail="rate limit exceeded for API key")
         window.append(now)
 
@@ -101,7 +103,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         key = platform.settings.api_keys.get(x_api_key)
         if key is None:
             raise HTTPException(status_code=401, detail="invalid API key")
-        platform.check_rate_limit(key.key)
+        platform.check_rate_limit(key)
         return key
 
     def require_role(*roles: str) -> Any:
@@ -215,11 +217,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if not model:
             raise HTTPException(status_code=404, detail="model not found")
         breaker = platform.dispatcher.breakers.get(model_id)
+        provider = platform.providers.get(model.deployment_environment)
         return {
             "model_id": model_id,
             "registry_health": model.health_status.value,
             "simulated": model.simulated,
-            "provider_health": platform.providers[model.deployment_environment].health(),
+            "provider_health": provider.health() if provider else {"status": "NOT_CONFIGURED"},
             "circuit_breaker": breaker.as_dict() if breaker else None,
         }
 
@@ -393,13 +396,34 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def audit_events(
         limit: int = 50, user: ApiKey = Depends(require_role("operator", "admin"))
     ) -> dict[str, Any]:
-        return {"count": min(limit, 500), "events": platform.audit.tail(min(limit, 500))}
+        bounded = max(1, min(limit, 500))
+        events = platform.audit.tail(bounded)
+        return {"count": len(events), "events": events}
 
     @app.get("/benchmarks", tags=["ops"])
     def benchmarks(user: ApiKey = Depends(principal)) -> dict[str, Any]:
         folder = platform.settings.evidence_dir / "benchmark_reports"
         files = sorted(folder.glob("*.json")) if folder.exists() else []
-        return {"count": len(files), "reports": [f.name for f in files]}
+        reports: list[dict[str, Any]] = []
+        for path in files[-10:]:
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+            except (json.JSONDecodeError, OSError):
+                reports.append({"name": path.name, "summary": {}, "error": "unreadable report"})
+                continue
+            reports.append(
+                {
+                    "name": path.name,
+                    "run_id": data.get("run_id"),
+                    "label": data.get("label"),
+                    "summary": data.get("summary", {}),
+                    "system": {
+                        "timestamp_utc": (data.get("system") or {}).get("timestamp_utc"),
+                        "profile": (data.get("system") or {}).get("profile"),
+                    },
+                }
+            )
+        return {"count": len(files), "reports": list(reversed(reports))}
 
     @app.get("/gpu/estimate", tags=["gpu"])
     def gpu_estimate(

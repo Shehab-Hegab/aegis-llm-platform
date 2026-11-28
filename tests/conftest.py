@@ -14,6 +14,13 @@ from aegis.routing import RoutingEngine
 ROOT = Path(__file__).resolve().parents[1]
 POLICIES = ROOT / "policies"
 
+# Test modules import aegis.api.app at collection time, which builds a module-level
+# app and loads the snapshot. Delete stale runtime state BEFORE that import,
+# otherwise a previous failing run can poison this run.
+SNAPSHOT = ROOT / "evidence" / "registry_snapshot.json"
+if SNAPSHOT.exists():
+    SNAPSHOT.unlink()
+
 
 @pytest.fixture
 def registry(tmp_path: Path) -> ModelRegistry:

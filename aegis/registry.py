@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import json
+import math
 from pathlib import Path
 from typing import Any
 
@@ -68,8 +69,68 @@ class ModelRegistry:
     def get(self, model_id: str) -> ModelRecord | None:
         return self._models.get(model_id)
 
+    INT_FIELDS = {"maximum_context_length", "capability_tier", "maximum_concurrency"}
+    FLOAT_FIELDS = {
+        "estimated_input_cost_per_1k_tokens",
+        "estimated_output_cost_per_1k_tokens",
+        "gpu_memory_requirement_gb",
+        "base_latency_ms",
+    }
+    BOOL_FIELDS = {"enabled", "approved", "fallback_eligible", "simulated"}
+    LIST_FIELDS = {
+        "supported_tasks", "input_modalities", "output_modalities",
+        "data_classification_allowed", "permitted_regions",
+    }
+    DICT_FIELDS = {"residency_constraints"}
+
+    @classmethod
+    def _parse(cls, payload: dict[str, Any]) -> ModelRecord:
+        """Convert untrusted admin input into a validated, typed domain record.
+
+        Without this, a wrong type (e.g. `capability_tier: "abc"`) is stored as-is,
+        then breaks comparisons in policy/routing or returns HTTP 500 later.
+        """
+        cleaned = dict(payload)
+        try:
+            for field in cls.INT_FIELDS & cleaned.keys():
+                value = cleaned[field]
+                if isinstance(value, bool) or (isinstance(value, float) and not value.is_integer()):
+                    raise ValueError(f"{field} must be an integer")
+                int_value = int(value)
+                if int_value < 1:
+                    raise ValueError(f"{field} must be at least 1")
+                cleaned[field] = int_value
+            for field in cls.FLOAT_FIELDS & cleaned.keys():
+                value = cleaned[field]
+                if isinstance(value, bool):
+                    raise ValueError(f"{field} must be a number")
+                float_value = float(value)
+                if not math.isfinite(float_value) or float_value < 0:
+                    raise ValueError(f"{field} must be finite and non-negative")
+                cleaned[field] = float_value
+            for field in cls.BOOL_FIELDS & cleaned.keys():
+                value = cleaned[field]
+                if isinstance(value, bool):
+                    continue
+                if str(value).lower() in {"true", "1", "yes"}:
+                    cleaned[field] = True
+                elif str(value).lower() in {"false", "0", "no"}:
+                    cleaned[field] = False
+                else:
+                    raise ValueError(f"{field} must be a boolean")
+            for field in cls.LIST_FIELDS & cleaned.keys():
+                value = cleaned[field]
+                if not isinstance(value, list) or not all(isinstance(v, str) for v in value):
+                    raise ValueError(f"{field} must be a list of strings")
+            for field in cls.DICT_FIELDS & cleaned.keys():
+                if not isinstance(cleaned[field], dict):
+                    raise ValueError(f"{field} must be an object")
+            return ModelRecord.from_dict(cleaned)
+        except (ValueError, TypeError, KeyError) as exc:
+            raise RegistryError(f"invalid model record: {exc}") from exc
+
     def add(self, payload: dict[str, Any]) -> ModelRecord:
-        model = ModelRecord.from_dict(payload)
+        model = self._parse(payload)
         if not model.model_id or model.model_id in self._models:
             raise RegistryError(f"model_id missing or already exists: {model.model_id!r}")
         if not model.approved:
@@ -97,7 +158,7 @@ class ModelRegistry:
         current = model.to_dict()
         current.update(changes)
         current["updated_at"] = utc_now()
-        updated = ModelRecord.from_dict(current)
+        updated = self._parse(current)
         self._models[model_id] = updated
         self._persist()
         return updated

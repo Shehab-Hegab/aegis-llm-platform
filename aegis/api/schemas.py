@@ -4,7 +4,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
+
+from ..routing import STRATEGIES
 
 
 class ChatRequest(BaseModel):
@@ -18,10 +20,19 @@ class ChatRequest(BaseModel):
     routing_strategy: str = "balanced"
     max_tokens: int = Field(default=128, ge=1, le=4096)
 
-    @field_validator("messages")
+    @field_validator("routing_strategy")
     @classmethod
-    def ensure_messages(cls, value: list[dict[str, str]]) -> list[dict[str, str]]:
+    def valid_strategy(cls, value: str) -> str:
+        if value not in STRATEGIES:
+            raise ValueError(f"routing_strategy must be one of {sorted(STRATEGIES)}")
         return value
+
+    @model_validator(mode="after")
+    def has_prompt_content(self) -> ChatRequest:
+        messages = self.resolved_messages()
+        if not any(str(m.get("content", "")).strip() for m in messages):
+            raise ValueError("a non-empty prompt or message content is required")
+        return self
 
     def resolved_messages(self) -> list[dict[str, str]]:
         if self.messages:
@@ -35,14 +46,15 @@ class PolicyRequest(BaseModel):
     required_capability: int = Field(default=1, ge=1, le=5)
     permitted_regions: list[str] = Field(default_factory=list)
     model: str | None = None
-    tenant_id: str = "sandbox"
+    # Deliberately ignored by the API: the tenant is derived from the API key.
+    tenant_id: str = Field(default="sandbox", description="Ignored; tenant comes from X-API-Key")
 
 
 class ReliabilityInjectRequest(BaseModel):
     model_id: str
     mode: str = "error"
-    calls: int = 0
-    extra_latency_ms: float = 0.0
+    calls: int = Field(default=0, ge=0)
+    extra_latency_ms: float = Field(default=0.0, ge=0.0)
 
     @field_validator("mode")
     @classmethod

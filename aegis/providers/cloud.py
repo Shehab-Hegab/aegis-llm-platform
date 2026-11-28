@@ -7,7 +7,9 @@ with mocks; no live cloud integration is claimed.
 
 from __future__ import annotations
 
+import json
 import os
+from typing import Any
 
 from ..domain import CompletionRequest, ModelRecord
 from .base import AdapterDisabled, Provider, ProviderResponse
@@ -15,6 +17,14 @@ from .base import AdapterDisabled, Provider, ProviderResponse
 
 class BedrockAdapter(Provider):
     name = "aws-bedrock"
+
+    def health(self) -> dict[str, Any]:
+        enabled = os.environ.get("AEGIS_ENABLE_BEDROCK", "false").lower() == "true"
+        return {
+            "provider": self.name,
+            "status": "CONFIGURED" if enabled else "DISABLED",
+            "note": "Requires explicit enablement and AWS credentials.",
+        }
 
     def complete(self, request: CompletionRequest, model: ModelRecord) -> ProviderResponse:
         if os.environ.get("AEGIS_ENABLE_BEDROCK", "false").lower() != "true":
@@ -34,9 +44,9 @@ class BedrockAdapter(Provider):
             modelId=model.model_id,
             contentType="application/json",
             accept="application/json",
-            body=__import__("json").dumps(body),
+            body=json.dumps(body),
         )
-        payload = __import__("json").loads(response["body"].read())
+        payload = json.loads(response["body"].read())
         text = "".join(
             part.get("text", "") for part in payload.get("content", []) if part.get("type") == "text"
         )
@@ -53,6 +63,14 @@ class BedrockAdapter(Provider):
 
 class AzureFoundryAdapter(Provider):
     name = "azure-ai-foundry"
+
+    def health(self) -> dict[str, Any]:
+        enabled = os.environ.get("AEGIS_ENABLE_AZURE_FOUNDRY", "false").lower() == "true"
+        return {
+            "provider": self.name,
+            "status": "CONFIGURED" if enabled else "DISABLED",
+            "note": "Requires explicit enablement and Azure credentials.",
+        }
 
     def complete(self, request: CompletionRequest, model: ModelRecord) -> ProviderResponse:
         if os.environ.get("AEGIS_ENABLE_AZURE_FOUNDRY", "false").lower() != "true":

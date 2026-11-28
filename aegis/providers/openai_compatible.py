@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 import time
+from typing import Any
 
 import httpx
 
@@ -28,6 +29,14 @@ class OpenAICompatibleProvider(Provider):
         if ref.startswith("os.environ/"):
             return os.environ.get(ref.split("/", 1)[1], "")
         return ref
+
+    def health(self) -> dict[str, Any]:
+        enabled = os.environ.get("AEGIS_ENABLE_REAL_ENDPOINTS", "false").lower() == "true"
+        return {
+            "provider": self.name,
+            "status": "CONFIGURED" if enabled else "DISABLED",
+            "note": "Real endpoints are opt-in; local profile uses mocks.",
+        }
 
     def complete(self, request: CompletionRequest, model: ModelRecord) -> ProviderResponse:
         if os.environ.get("AEGIS_ENABLE_REAL_ENDPOINTS", "false").lower() != "true":

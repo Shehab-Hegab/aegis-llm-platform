@@ -5,8 +5,6 @@ Never label metrics with raw prompts, user IDs or request IDs.
 
 from __future__ import annotations
 
-from typing import Any
-
 from prometheus_client import CollectorRegistry, Counter, Gauge, Histogram, generate_latest
 
 LABELS = {
@@ -96,11 +94,3 @@ class Metrics:
     def sample(self, name: str, labels: dict[str, str] | None = None) -> float | None:
         """Convenience for tests and the UI; returns None when sample is absent."""
         return self.registry.get_sample_value(name, labels)
-
-    def scrape_summary(self) -> dict[str, Any]:
-        text = self.render().decode("utf-8")
-        return {
-            line.split(" ")[0]: float(line.split(" ")[1])
-            for line in text.splitlines()
-            if line and not line.startswith("#") and len(line.split(" ")) >= 2
-        }

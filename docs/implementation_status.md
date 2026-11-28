@@ -29,10 +29,12 @@ SIMULATED / NOT IMPLEMENTED.
 
 ## Test summary (latest local run)
 
-- `python -m pytest -q` — 65 passed
-- `python -m ruff check aegis tests` — all checks passed
+- `python -m pytest -q --cov=aegis` — 87 passed, 89% coverage
+- `python -m ruff check aegis tests benchmarks scripts` — all checks passed
 - `python -m mypy aegis --ignore-missing-imports` — no issues (19 files)
+- `python -m bandit -q -r aegis` — no findings
 - `python scripts/validate_repo.py` — 18 passed, 0 failed, see `evidence/validation.txt`
+- Second-pass QA: 17 defects reproduced and fixed; see `docs/quality/qa_report.md`
 - GitHub Actions run `46102696445` on `main` — all steps passed (2026-11-28)
 
 Exact timestamps and environment are recorded in `evidence/test_reports/pytest.txt`
