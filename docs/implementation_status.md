@@ -35,7 +35,8 @@ SIMULATED / NOT IMPLEMENTED.
 - `python -m bandit -q -r aegis` — no findings
 - `python scripts/validate_repo.py` — 18 passed, 0 failed, see `evidence/validation.txt`
 - Second-pass QA: 17 defects reproduced and fixed; see `docs/quality/qa_report.md`
-- GitHub Actions run `46102696445` on `main` — all steps passed (2026-11-28)
+- GitHub Actions run `46105304620` on `main` — all steps passed including
+  ruff, mypy, pytest with 80% coverage gate, bandit, validation and YAML checks
 
 Exact timestamps and environment are recorded in `evidence/test_reports/pytest.txt`
 and each benchmark report's `system` block.
