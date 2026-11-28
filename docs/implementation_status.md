@@ -32,7 +32,8 @@ SIMULATED / NOT IMPLEMENTED.
 - `python -m pytest -q` — 65 passed
 - `python -m ruff check aegis tests` — all checks passed
 - `python -m mypy aegis --ignore-missing-imports` — no issues (19 files)
-- `python scripts/validate_repo.py` — see `evidence/validation.txt`
+- `python scripts/validate_repo.py` — 18 passed, 0 failed, see `evidence/validation.txt`
+- GitHub Actions run `46102696445` on `main` — all steps passed (2026-11-28)
 
 Exact timestamps and environment are recorded in `evidence/test_reports/pytest.txt`
 and each benchmark report's `system` block.

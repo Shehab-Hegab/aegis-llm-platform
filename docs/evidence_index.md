@@ -45,6 +45,12 @@ Each JSON includes `system` metadata (Python, platform, GPU, git commit, timesta
   confidential, restricted blocked, restricted enclave, safe fallback)
 - `evidence/metrics_snapshot.txt` — 102 real Prometheus sample lines after traffic
 
+## CI
+
+- GitHub Actions run `46102696445` on `main`: **passed** (quality job, 28 s) —
+  ruff, mypy, pytest, repository validation and YAML manifest validation all green.
+  URL: `https://github.com/Shehab-Hegab/aegis-llm-platform/actions/runs/46102696445`
+
 ## Not captured (honest gaps)
 
 - Grafana-rendered dashboard screenshot: requires Docker; Docker is not installed
