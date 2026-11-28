@@ -1,0 +1,16 @@
+# Demonstration policy — configurable, not universal legal advice.
+policy_version: "1.2.0"
+classes:
+  PUBLIC:
+    description: Non-sensitive public data.
+    allowed_environments: [ON_PREMISE, PRIVATE_CLOUD, REGIONAL_PROVIDER, AWS_BEDROCK, AZURE_AI_FOUNDRY, MOCK]
+  INTERNAL:
+    description: Internal business data, no personal or regulated content.
+    allowed_environments: [ON_PREMISE, PRIVATE_CLOUD, REGIONAL_PROVIDER, MOCK]
+  CONFIDENTIAL:
+    description: Sensitive business data requiring controlled deployment targets.
+    allowed_environments: [ON_PREMISE, PRIVATE_CLOUD, MOCK]
+  RESTRICTED:
+    description: Highly regulated data; explicitly approved on-premise only.
+    allowed_environments: [ON_PREMISE]
+    explicitly_approved_only: true

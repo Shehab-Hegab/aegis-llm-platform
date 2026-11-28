@@ -1,0 +1,61 @@
+# Default profile: local mock. No credentials, no GPU, no paid services.
+# Optional profiles: `gateway` (LiteLLM) and `gpu` (vLLM on a compatible host).
+services:
+  api:
+    build:
+      context: .
+      dockerfile: deployment/docker/Dockerfile
+    ports: ["8000:8000"]
+    environment:
+      AEGIS_HOST: 0.0.0.0
+      AEGIS_ROOT: /app
+      AEGIS_API_KEYS: ${AEGIS_API_KEYS:-{"aegis-admin-demo":{"role":"admin","tenant":"acme-retail"},"aegis-client-demo":{"role":"client","tenant":"acme-retail"}}}
+    volumes:
+      - ./evidence:/app/evidence
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    ports: ["9090:9090"]
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/prometheus/alerts:/etc/prometheus/alerts:ro
+    command: ["--config.file=/etc/prometheus/prometheus.yml"]
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    ports: ["3000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-aegis-demo}
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+
+  litellm:
+    image: ghcr.io/berriai/litellm:main-latest
+    profiles: ["gateway"]
+    ports: ["4000:4000"]
+    command: ["--config", "/etc/litellm/config.yaml", "--port", "4000"]
+    volumes:
+      - ./config/litellm.generated.yaml:/etc/litellm/config.yaml:ro
+    environment:
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:-change-me-before-use}
+
+  vllm:
+    image: vllm/vllm-openai:v0.6.6.post1
+    profiles: ["gpu"]
+    ports: ["9000:8000"]
+    command: ["--model", "${VLLM_MODEL:-Qwen/Qwen2.5-3B-Instruct}", "--quantization", "${VLLM_QUANTIZATION:-awq}", "--max-model-len", "${VLLM_MAX_LEN:-8192}", "--gpu-memory-utilization", "${VLLM_GPU_MEM:-0.85}"]
+    volumes:
+      - ~/.cache/huggingface:/root/.cache/huggingface
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

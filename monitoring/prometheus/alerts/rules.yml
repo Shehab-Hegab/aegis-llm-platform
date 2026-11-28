@@ -1,0 +1,28 @@
+groups:
+  - name: aegis-platform
+    rules:
+      - alert: HighErrorRate
+        expr: sum(rate(aegis_requests_total{outcome="failure"}[5m])) / clamp_min(sum(rate(aegis_requests_total[5m])), 0.001) > 0.1
+        for: 2m
+        labels: {severity: warning}
+        annotations: {summary: "Aegis error rate above 10%"}
+      - alert: HighP95Latency
+        expr: histogram_quantile(0.95, sum(rate(aegis_request_duration_seconds_bucket[5m])) by (le)) > 1
+        for: 3m
+        labels: {severity: warning}
+        annotations: {summary: "Aegis p95 latency above 1s"}
+      - alert: RepeatedFallback
+        expr: sum(increase(aegis_fallbacks_total[10m])) > 10
+        for: 1m
+        labels: {severity: warning}
+        annotations: {summary: "More than 10 fallbacks in 10 minutes"}
+      - alert: PolicyRejectionAnomaly
+        expr: sum(increase(aegis_policy_decisions_total{outcome="denied"}[10m])) > 20
+        for: 1m
+        labels: {severity: info}
+        annotations: {summary: "Unusually high policy rejection count"}
+      - alert: BudgetThreshold
+        expr: sum(increase(aegis_estimated_cost_usd_total[1h])) > 1.0
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "Illustrative estimated cost above 1 USD in 1h"}

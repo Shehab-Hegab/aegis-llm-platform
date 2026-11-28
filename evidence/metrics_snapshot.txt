@@ -1,0 +1,154 @@
+# HELP aegis_requests_total Aegis aegis_requests_total
+# TYPE aegis_requests_total counter
+aegis_requests_total{environment="ON_PREMISE",model_id="onprem-llama31-8b",outcome="success"} 3.0
+aegis_requests_total{environment="none",model_id="none",outcome="denied"} 1.0
+aegis_requests_total{environment="ON_PREMISE",model_id="onprem-restricted-mistral",outcome="success"} 1.0
+aegis_requests_total{environment="MOCK",model_id="mock-slow",outcome="success"} 1.0
+aegis_requests_total{environment="MOCK",model_id="mock-echo",outcome="success"} 80.0
+# HELP aegis_requests_created Aegis aegis_requests_total
+# TYPE aegis_requests_created gauge
+aegis_requests_created{environment="ON_PREMISE",model_id="onprem-llama31-8b",outcome="success"} 1.7958355867687018e+09
+aegis_requests_created{environment="none",model_id="none",outcome="denied"} 1.7958355867915874e+09
+aegis_requests_created{environment="ON_PREMISE",model_id="onprem-restricted-mistral",outcome="success"} 1.7958355867973166e+09
+aegis_requests_created{environment="MOCK",model_id="mock-slow",outcome="success"} 1.7958355868072228e+09
+aegis_requests_created{environment="MOCK",model_id="mock-echo",outcome="success"} 1.7958355886789985e+09
+# HELP aegis_policy_decisions_total Aegis aegis_policy_decisions_total
+# TYPE aegis_policy_decisions_total counter
+aegis_policy_decisions_total{outcome="allowed",reason_code="POLICY_ALLOWED"} 85.0
+aegis_policy_decisions_total{outcome="denied",reason_code="TENANT_CLASS_DENIED"} 1.0
+# HELP aegis_policy_decisions_created Aegis aegis_policy_decisions_total
+# TYPE aegis_policy_decisions_created gauge
+aegis_policy_decisions_created{outcome="allowed",reason_code="POLICY_ALLOWED"} 1.7958355867687018e+09
+aegis_policy_decisions_created{outcome="denied",reason_code="TENANT_CLASS_DENIED"} 1.7958355867915874e+09
+# HELP aegis_provider_errors_total Aegis aegis_provider_errors_total
+# TYPE aegis_provider_errors_total counter
+aegis_provider_errors_total{model_id="mock-echo",reason="PROVIDER_ERROR"} 1.0
+# HELP aegis_provider_errors_created Aegis aegis_provider_errors_total
+# TYPE aegis_provider_errors_created gauge
+aegis_provider_errors_created{model_id="mock-echo",reason="PROVIDER_ERROR"} 1.7958355868072228e+09
+# HELP aegis_fallbacks_total Aegis aegis_fallbacks_total
+# TYPE aegis_fallbacks_total counter
+aegis_fallbacks_total{from_model="mock-echo",to_model="mock-slow"} 1.0
+# HELP aegis_fallbacks_created Aegis aegis_fallbacks_total
+# TYPE aegis_fallbacks_created gauge
+aegis_fallbacks_created{from_model="mock-echo",to_model="mock-slow"} 1.7958355868072228e+09
+# HELP aegis_unsafe_fallback_total Aegis aegis_unsafe_fallback_total
+# TYPE aegis_unsafe_fallback_total counter
+# HELP aegis_fallback_failures_total Aegis aegis_fallback_failures_total
+# TYPE aegis_fallback_failures_total counter
+# HELP aegis_retries_total Aegis aegis_retries_total
+# TYPE aegis_retries_total counter
+aegis_retries_total{model_id="mock-echo"} 1.0
+# HELP aegis_retries_created Aegis aegis_retries_total
+# TYPE aegis_retries_created gauge
+aegis_retries_created{model_id="mock-echo"} 1.7958355868072228e+09
+# HELP aegis_circuit_breaker_opens_total Aegis aegis_circuit_breaker_opens_total
+# TYPE aegis_circuit_breaker_opens_total counter
+# HELP aegis_http_429_total Aegis aegis_http_429_total
+# TYPE aegis_http_429_total counter
+# HELP aegis_timeout_total Aegis aegis_timeout_total
+# TYPE aegis_timeout_total counter
+# HELP aegis_rate_limit_rejections_total Aegis aegis_rate_limit_rejections_total
+# TYPE aegis_rate_limit_rejections_total counter
+# HELP aegis_tokens_total Aegis aegis_tokens_total
+# TYPE aegis_tokens_total counter
+aegis_tokens_total{kind="input",model_id="onprem-llama31-8b"} 19.0
+aegis_tokens_total{kind="output",model_id="onprem-llama31-8b"} 69.0
+aegis_tokens_total{kind="input",model_id="onprem-restricted-mistral"} 7.0
+aegis_tokens_total{kind="output",model_id="onprem-restricted-mistral"} 25.0
+aegis_tokens_total{kind="input",model_id="mock-slow"} 6.0
+aegis_tokens_total{kind="output",model_id="mock-slow"} 21.0
+aegis_tokens_total{kind="input",model_id="mock-echo"} 2048.0
+aegis_tokens_total{kind="output",model_id="mock-echo"} 1712.0
+# HELP aegis_tokens_created Aegis aegis_tokens_total
+# TYPE aegis_tokens_created gauge
+aegis_tokens_created{kind="input",model_id="onprem-llama31-8b"} 1.7958355867687018e+09
+aegis_tokens_created{kind="output",model_id="onprem-llama31-8b"} 1.7958355867687018e+09
+aegis_tokens_created{kind="input",model_id="onprem-restricted-mistral"} 1.7958355867973166e+09
+aegis_tokens_created{kind="output",model_id="onprem-restricted-mistral"} 1.7958355867973166e+09
+aegis_tokens_created{kind="input",model_id="mock-slow"} 1.7958355868072228e+09
+aegis_tokens_created{kind="output",model_id="mock-slow"} 1.7958355868072228e+09
+aegis_tokens_created{kind="input",model_id="mock-echo"} 1.7958355886789985e+09
+aegis_tokens_created{kind="output",model_id="mock-echo"} 1.7958355886789985e+09
+# HELP aegis_estimated_cost_usd_total Aegis aegis_estimated_cost_usd_total
+# TYPE aegis_estimated_cost_usd_total counter
+aegis_estimated_cost_usd_total{model_id="onprem-llama31-8b",tenant="acme-retail"} 4.709999999999999e-05
+aegis_estimated_cost_usd_total{model_id="onprem-restricted-mistral",tenant="health-north"} 2.85e-05
+aegis_estimated_cost_usd_total{model_id="mock-slow",tenant="sandbox"} 0.0
+aegis_estimated_cost_usd_total{model_id="mock-echo",tenant="sandbox"} 0.0
+# HELP aegis_estimated_cost_usd_created Aegis aegis_estimated_cost_usd_total
+# TYPE aegis_estimated_cost_usd_created gauge
+aegis_estimated_cost_usd_created{model_id="onprem-llama31-8b",tenant="acme-retail"} 1.7958355867687018e+09
+aegis_estimated_cost_usd_created{model_id="onprem-restricted-mistral",tenant="health-north"} 1.7958355867973166e+09
+aegis_estimated_cost_usd_created{model_id="mock-slow",tenant="sandbox"} 1.7958355868072228e+09
+aegis_estimated_cost_usd_created{model_id="mock-echo",tenant="sandbox"} 1.7958355886789985e+09
+# HELP aegis_failure_injections_total Aegis aegis_failure_injections_total
+# TYPE aegis_failure_injections_total counter
+aegis_failure_injections_total{mode="error"} 1.0
+# HELP aegis_failure_injections_created Aegis aegis_failure_injections_total
+# TYPE aegis_failure_injections_created gauge
+aegis_failure_injections_created{mode="error"} 1.7958355868072228e+09
+# HELP aegis_request_duration_seconds Aegis aegis_request_duration_seconds
+# TYPE aegis_request_duration_seconds histogram
+aegis_request_duration_seconds_bucket{environment="ON_PREMISE",le="0.005",model_id="onprem-llama31-8b"} 0.0
+aegis_request_duration_seconds_bucket{environment="ON_PREMISE",le="0.01",model_id="onprem-llama31-8b"} 0.0
+aegis_request_duration_seconds_bucket{environment="ON_PREMISE",le="0.025",model_id="onprem-llama31-8b"} 0.0
+aegis_request_duration_seconds_bucket{environment="ON_PREMISE",le="0.05",model_id="onprem-llama31-8b"} 3.0
+aegis_request_duration_seconds_bucket{environment="ON_PREMISE",le="0.1",model_id="onprem-llama31-8b"} 3.0
+aegis_request_duration_seconds_bucket{environment="ON_PREMISE",le="0.25",model_id="onprem-llama31-8b"} 3.0
+aegis_request_duration_seconds_bucket{environment="ON_PREMISE",le="0.5",model_id="onprem-llama31-8b"} 3.0
+aegis_request_duration_seconds_bucket{environment="ON_PREMISE",le="1.0",model_id="onprem-llama31-8b"} 3.0
+aegis_request_duration_seconds_bucket{environment="ON_PREMISE",le="2.0",model_id="onprem-llama31-8b"} 3.0
+aegis_request_duration_seconds_bucket{environment="ON_PREMISE",le="5.0",model_id="onprem-llama31-8b"} 3.0
+aegis_request_duration_seconds_bucket{environment="ON_PREMISE",le="+Inf",model_id="onprem-llama31-8b"} 3.0
+aegis_request_duration_seconds_count{environment="ON_PREMISE",model_id="onprem-llama31-8b"} 3.0
+aegis_request_duration_seconds_sum{environment="ON_PREMISE",model_id="onprem-llama31-8b"} 0.126
+aegis_request_duration_seconds_bucket{environment="ON_PREMISE",le="0.005",model_id="onprem-restricted-mistral"} 0.0
+aegis_request_duration_seconds_bucket{environment="ON_PREMISE",le="0.01",model_id="onprem-restricted-mistral"} 0.0
+aegis_request_duration_seconds_bucket{environment="ON_PREMISE",le="0.025",model_id="onprem-restricted-mistral"} 0.0
+aegis_request_duration_seconds_bucket{environment="ON_PREMISE",le="0.05",model_id="onprem-restricted-mistral"} 1.0
+aegis_request_duration_seconds_bucket{environment="ON_PREMISE",le="0.1",model_id="onprem-restricted-mistral"} 1.0
+aegis_request_duration_seconds_bucket{environment="ON_PREMISE",le="0.25",model_id="onprem-restricted-mistral"} 1.0
+aegis_request_duration_seconds_bucket{environment="ON_PREMISE",le="0.5",model_id="onprem-restricted-mistral"} 1.0
+aegis_request_duration_seconds_bucket{environment="ON_PREMISE",le="1.0",model_id="onprem-restricted-mistral"} 1.0
+aegis_request_duration_seconds_bucket{environment="ON_PREMISE",le="2.0",model_id="onprem-restricted-mistral"} 1.0
+aegis_request_duration_seconds_bucket{environment="ON_PREMISE",le="5.0",model_id="onprem-restricted-mistral"} 1.0
+aegis_request_duration_seconds_bucket{environment="ON_PREMISE",le="+Inf",model_id="onprem-restricted-mistral"} 1.0
+aegis_request_duration_seconds_count{environment="ON_PREMISE",model_id="onprem-restricted-mistral"} 1.0
+aegis_request_duration_seconds_sum{environment="ON_PREMISE",model_id="onprem-restricted-mistral"} 0.035
+aegis_request_duration_seconds_bucket{environment="MOCK",le="0.005",model_id="mock-slow"} 0.0
+aegis_request_duration_seconds_bucket{environment="MOCK",le="0.01",model_id="mock-slow"} 0.0
+aegis_request_duration_seconds_bucket{environment="MOCK",le="0.025",model_id="mock-slow"} 0.0
+aegis_request_duration_seconds_bucket{environment="MOCK",le="0.05",model_id="mock-slow"} 0.0
+aegis_request_duration_seconds_bucket{environment="MOCK",le="0.1",model_id="mock-slow"} 1.0
+aegis_request_duration_seconds_bucket{environment="MOCK",le="0.25",model_id="mock-slow"} 1.0
+aegis_request_duration_seconds_bucket{environment="MOCK",le="0.5",model_id="mock-slow"} 1.0
+aegis_request_duration_seconds_bucket{environment="MOCK",le="1.0",model_id="mock-slow"} 1.0
+aegis_request_duration_seconds_bucket{environment="MOCK",le="2.0",model_id="mock-slow"} 1.0
+aegis_request_duration_seconds_bucket{environment="MOCK",le="5.0",model_id="mock-slow"} 1.0
+aegis_request_duration_seconds_bucket{environment="MOCK",le="+Inf",model_id="mock-slow"} 1.0
+aegis_request_duration_seconds_count{environment="MOCK",model_id="mock-slow"} 1.0
+aegis_request_duration_seconds_sum{environment="MOCK",model_id="mock-slow"} 0.09
+aegis_request_duration_seconds_bucket{environment="MOCK",le="0.005",model_id="mock-echo"} 80.0
+aegis_request_duration_seconds_bucket{environment="MOCK",le="0.01",model_id="mock-echo"} 80.0
+aegis_request_duration_seconds_bucket{environment="MOCK",le="0.025",model_id="mock-echo"} 80.0
+aegis_request_duration_seconds_bucket{environment="MOCK",le="0.05",model_id="mock-echo"} 80.0
+aegis_request_duration_seconds_bucket{environment="MOCK",le="0.1",model_id="mock-echo"} 80.0
+aegis_request_duration_seconds_bucket{environment="MOCK",le="0.25",model_id="mock-echo"} 80.0
+aegis_request_duration_seconds_bucket{environment="MOCK",le="0.5",model_id="mock-echo"} 80.0
+aegis_request_duration_seconds_bucket{environment="MOCK",le="1.0",model_id="mock-echo"} 80.0
+aegis_request_duration_seconds_bucket{environment="MOCK",le="2.0",model_id="mock-echo"} 80.0
+aegis_request_duration_seconds_bucket{environment="MOCK",le="5.0",model_id="mock-echo"} 80.0
+aegis_request_duration_seconds_bucket{environment="MOCK",le="+Inf",model_id="mock-echo"} 80.0
+aegis_request_duration_seconds_count{environment="MOCK",model_id="mock-echo"} 80.0
+aegis_request_duration_seconds_sum{environment="MOCK",model_id="mock-echo"} 0.40000000000000024
+# HELP aegis_request_duration_seconds_created Aegis aegis_request_duration_seconds
+# TYPE aegis_request_duration_seconds_created gauge
+aegis_request_duration_seconds_created{environment="ON_PREMISE",model_id="onprem-llama31-8b"} 1.7958355867687018e+09
+aegis_request_duration_seconds_created{environment="ON_PREMISE",model_id="onprem-restricted-mistral"} 1.7958355867973166e+09
+aegis_request_duration_seconds_created{environment="MOCK",model_id="mock-slow"} 1.7958355868072228e+09
+aegis_request_duration_seconds_created{environment="MOCK",model_id="mock-echo"} 1.7958355886789985e+09
+# HELP aegis_queue_depth Aegis aegis_queue_depth
+# TYPE aegis_queue_depth gauge
+# HELP aegis_circuit_breaker_state Aegis aegis_circuit_breaker_state
+# TYPE aegis_circuit_breaker_state gauge

@@ -1,0 +1,11 @@
+{
+  "generated_from": [
+    "baseline-highest-capability-20261128T031311Z.json",
+    "tuned-lowest-latency-20261128T031315Z.json"
+  ],
+  "charts": [
+    "latency-comparison.svg",
+    "throughput-comparison.svg"
+  ],
+  "note": "Derived only from measured reports; inference was simulated."
+}

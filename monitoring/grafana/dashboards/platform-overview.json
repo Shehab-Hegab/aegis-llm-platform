@@ -1,0 +1,27 @@
+{
+  "uid": "aegis-overview",
+  "title": "Aegis — Platform Overview",
+  "tags": ["aegis", "llm", "governance"],
+  "timezone": "utc",
+  "schemaVersion": 39,
+  "refresh": "10s",
+  "time": {"from": "now-30m", "to": "now"},
+  "panels": [
+    {"id": 1, "type": "stat", "title": "Requests (success)", "gridPos": {"h": 5, "w": 4, "x": 0, "y": 0},
+     "targets": [{"expr": "sum(increase(aegis_requests_total{outcome=\"success\"}[5m]))", "refId": "A"}]},
+    {"id": 2, "type": "stat", "title": "Policy decisions (denied)", "gridPos": {"h": 5, "w": 4, "x": 4, "y": 0},
+     "targets": [{"expr": "sum(increase(aegis_policy_decisions_total{outcome=\"denied\"}[5m]))", "refId": "A"}]},
+    {"id": 3, "type": "stat", "title": "Fallbacks", "gridPos": {"h": 5, "w": 4, "x": 8, "y": 0},
+     "targets": [{"expr": "sum(increase(aegis_fallbacks_total[5m]))", "refId": "A"}]},
+    {"id": 4, "type": "stat", "title": "Estimated cost (USD, illustrative)", "gridPos": {"h": 5, "w": 4, "x": 12, "y": 0},
+     "targets": [{"expr": "sum(increase(aegis_estimated_cost_usd_total[1h]))", "refId": "A"}]},
+    {"id": 5, "type": "timeseries", "title": "Request duration p95", "gridPos": {"h": 9, "w": 12, "x": 0, "y": 5},
+     "targets": [{"expr": "histogram_quantile(0.95, sum(rate(aegis_request_duration_seconds_bucket[5m])) by (le))", "refId": "A"}]},
+    {"id": 6, "type": "timeseries", "title": "Requests by model", "gridPos": {"h": 9, "w": 12, "x": 12, "y": 5},
+     "targets": [{"expr": "sum by (model_id) (rate(aegis_requests_total[5m]))", "refId": "A"}]},
+    {"id": 7, "type": "timeseries", "title": "Tokens by model", "gridPos": {"h": 9, "w": 12, "x": 0, "y": 14},
+     "targets": [{"expr": "sum by (model_id, kind) (rate(aegis_tokens_total[5m]))", "refId": "A"}]},
+    {"id": 8, "type": "timeseries", "title": "Provider errors by reason", "gridPos": {"h": 9, "w": 12, "x": 12, "y": 14},
+     "targets": [{"expr": "sum by (reason) (rate(aegis_provider_errors_total[5m]))", "refId": "A"}]}
+  ]
+}

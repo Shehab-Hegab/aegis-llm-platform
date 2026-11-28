@@ -1,0 +1,265 @@
+# Version-controlled Model Garden seed catalog.
+# COSTS ARE ILLUSTRATIVE CONFIGURATION, NOT PROVIDER QUOTATIONS.
+cost_disclaimer: >-
+  All estimated_*_cost values are illustrative planning inputs, not vendor prices.
+  Replace them with your own negotiated rates before any cost attribution is trusted.
+models:
+  - model_id: onprem-qwen25-3b
+    display_name: Qwen2.5-3B (on-prem vLLM)
+    provider: vllm-onprem
+    deployment_environment: ON_PREMISE
+    model_family: qwen
+    model_version: "2.5"
+    endpoint_reference: http://127.0.0.1:9000/v1
+    enabled: true
+    approved: true
+    supported_tasks: [chat, summary, classification]
+    maximum_context_length: 32768
+    data_classification_allowed: [PUBLIC, INTERNAL, CONFIDENTIAL]
+    permitted_regions: [eu]
+    residency_constraints: {data_residency: eu, restricted_approved: false}
+    estimated_input_cost_per_1k_tokens: 0.00010
+    estimated_output_cost_per_1k_tokens: 0.00020
+    latency_tier: low
+    capability_tier: 2
+    quantization: int8
+    gpu_memory_requirement_gb: 2.5
+    maximum_concurrency: 8
+    health_status: HEALTHY
+    fallback_eligible: true
+    simulated: true
+    base_latency_ms: 18.0
+
+  - model_id: onprem-llama31-8b
+    display_name: Llama-3.1-8B-Instruct (on-prem vLLM)
+    provider: vllm-onprem
+    deployment_environment: ON_PREMISE
+    model_family: llama
+    model_version: "3.1"
+    endpoint_reference: http://127.0.0.1:9001/v1
+    enabled: true
+    approved: true
+    supported_tasks: [chat, summary, reasoning]
+    maximum_context_length: 8192
+    data_classification_allowed: [PUBLIC, INTERNAL, CONFIDENTIAL]
+    permitted_regions: [eu, us]
+    residency_constraints: {data_residency: eu-us, restricted_approved: false}
+    estimated_input_cost_per_1k_tokens: 0.00030
+    estimated_output_cost_per_1k_tokens: 0.00060
+    latency_tier: medium
+    capability_tier: 4
+    quantization: int4
+    gpu_memory_requirement_gb: 5.5
+    maximum_concurrency: 4
+    health_status: HEALTHY
+    fallback_eligible: true
+    simulated: true
+    base_latency_ms: 42.0
+
+  - model_id: onprem-restricted-mistral
+    display_name: Mistral-7B (restricted enclave, vLLM-ready)
+    provider: vllm-onprem-restricted
+    deployment_environment: ON_PREMISE
+    model_family: mistral
+    model_version: "0.3"
+    endpoint_reference: http://127.0.0.1:9002/v1
+    enabled: true
+    approved: true
+    supported_tasks: [chat, summary]
+    maximum_context_length: 8192
+    data_classification_allowed: [RESTRICTED]
+    permitted_regions: [eu]
+    residency_constraints: {data_residency: eu, restricted_approved: true, air_gapped: true}
+    estimated_input_cost_per_1k_tokens: 0.00050
+    estimated_output_cost_per_1k_tokens: 0.00100
+    latency_tier: medium
+    capability_tier: 3
+    quantization: int8
+    gpu_memory_requirement_gb: 6.0
+    maximum_concurrency: 2
+    health_status: HEALTHY
+    fallback_eligible: true
+    simulated: true
+    base_latency_ms: 35.0
+
+  - model_id: private-gpt4o-mini
+    display_name: GPT-4o mini (private cloud endpoint)
+    provider: private-cloud
+    deployment_environment: PRIVATE_CLOUD
+    model_family: gpt
+    model_version: "4o-mini"
+    endpoint_reference: os.environ/AEGIS_UPSTREAM_BASE__PRIVATE_GPT4O_MINI
+    enabled: true
+    approved: true
+    supported_tasks: [chat, summary, reasoning]
+    maximum_context_length: 128000
+    data_classification_allowed: [PUBLIC, INTERNAL, CONFIDENTIAL]
+    permitted_regions: [eu, us]
+    residency_constraints: {data_residency: eu-us, restricted_approved: false}
+    estimated_input_cost_per_1k_tokens: 0.15
+    estimated_output_cost_per_1k_tokens: 0.60
+    latency_tier: medium
+    capability_tier: 4
+    quantization: none
+    gpu_memory_requirement_gb: 0.0
+    maximum_concurrency: 32
+    health_status: HEALTHY
+    fallback_eligible: true
+    simulated: true
+    base_latency_ms: 65.0
+
+  - model_id: regional-claude-haiku
+    display_name: Claude Haiku (regional provider)
+    provider: regional-provider
+    deployment_environment: REGIONAL_PROVIDER
+    model_family: claude
+    model_version: "3.5-haiku"
+    endpoint_reference: os.environ/AEGIS_UPSTREAM_BASE__REGIONAL_CLAUDE_HAIKU
+    enabled: true
+    approved: true
+    supported_tasks: [chat, summary]
+    maximum_context_length: 200000
+    data_classification_allowed: [PUBLIC, INTERNAL]
+    permitted_regions: [eu]
+    residency_constraints: {data_residency: eu, restricted_approved: false}
+    estimated_input_cost_per_1k_tokens: 0.25
+    estimated_output_cost_per_1k_tokens: 1.25
+    latency_tier: low
+    capability_tier: 4
+    quantization: none
+    gpu_memory_requirement_gb: 0.0
+    maximum_concurrency: 64
+    health_status: HEALTHY
+    fallback_eligible: true
+    simulated: true
+    base_latency_ms: 55.0
+
+  - model_id: aws-bedrock-nova-lite
+    display_name: Nova Lite (AWS Bedrock — adapter disabled by default)
+    provider: aws-bedrock
+    deployment_environment: AWS_BEDROCK
+    model_family: nova
+    model_version: "lite"
+    endpoint_reference: os.environ/AWS_REGION
+    enabled: true
+    approved: false
+    supported_tasks: [chat, summary]
+    maximum_context_length: 128000
+    data_classification_allowed: [PUBLIC]
+    permitted_regions: [us]
+    residency_constraints: {data_residency: us, restricted_approved: false}
+    estimated_input_cost_per_1k_tokens: 0.06
+    estimated_output_cost_per_1k_tokens: 0.24
+    latency_tier: medium
+    capability_tier: 3
+    quantization: none
+    gpu_memory_requirement_gb: 0.0
+    maximum_concurrency: 16
+    health_status: HEALTHY
+    fallback_eligible: false
+    simulated: true
+    base_latency_ms: 70.0
+
+  - model_id: azure-foundry-phi4
+    display_name: Phi-4 (Azure AI Foundry — adapter disabled by default)
+    provider: azure-ai-foundry
+    deployment_environment: AZURE_AI_FOUNDRY
+    model_family: phi
+    model_version: "4"
+    endpoint_reference: os.environ/AZURE_AI_INFERENCE_ENDPOINT
+    enabled: true
+    approved: false
+    supported_tasks: [chat, reasoning]
+    maximum_context_length: 16000
+    data_classification_allowed: [PUBLIC]
+    permitted_regions: [eu]
+    residency_constraints: {data_residency: eu, restricted_approved: false}
+    estimated_input_cost_per_1k_tokens: 0.10
+    estimated_output_cost_per_1k_tokens: 0.30
+    latency_tier: medium
+    capability_tier: 3
+    quantization: none
+    gpu_memory_requirement_gb: 0.0
+    maximum_concurrency: 16
+    health_status: HEALTHY
+    fallback_eligible: false
+    simulated: true
+    base_latency_ms: 72.0
+
+  - model_id: mock-echo
+    display_name: Mock Echo (deterministic local)
+    provider: mock
+    deployment_environment: MOCK
+    model_family: mock
+    model_version: "1"
+    endpoint_reference: local://mock
+    enabled: true
+    approved: true
+    supported_tasks: [chat, summary, classification, reasoning]
+    maximum_context_length: 4096
+    data_classification_allowed: [PUBLIC, INTERNAL]
+    permitted_regions: [us]
+    residency_constraints: {data_residency: local, restricted_approved: false}
+    estimated_input_cost_per_1k_tokens: 0.0
+    estimated_output_cost_per_1k_tokens: 0.0
+    latency_tier: low
+    capability_tier: 1
+    quantization: none
+    gpu_memory_requirement_gb: 0.0
+    maximum_concurrency: 100
+    health_status: HEALTHY
+    fallback_eligible: true
+    simulated: true
+    base_latency_ms: 5.0
+
+  - model_id: mock-slow
+    display_name: Mock Slow (latency test target)
+    provider: mock
+    deployment_environment: MOCK
+    model_family: mock
+    model_version: "1"
+    endpoint_reference: local://mock
+    enabled: true
+    approved: true
+    supported_tasks: [chat]
+    maximum_context_length: 4096
+    data_classification_allowed: [PUBLIC]
+    permitted_regions: [us]
+    residency_constraints: {data_residency: local, restricted_approved: false}
+    estimated_input_cost_per_1k_tokens: 0.0
+    estimated_output_cost_per_1k_tokens: 0.0
+    latency_tier: high
+    capability_tier: 1
+    quantization: none
+    gpu_memory_requirement_gb: 0.0
+    maximum_concurrency: 100
+    health_status: HEALTHY
+    fallback_eligible: true
+    simulated: true
+    base_latency_ms: 90.0
+
+  - model_id: unapproved-experimental
+    display_name: Experimental model (not approved)
+    provider: vllm-onprem
+    deployment_environment: ON_PREMISE
+    model_family: experimental
+    model_version: "0"
+    endpoint_reference: http://127.0.0.1:9003/v1
+    enabled: true
+    approved: false
+    supported_tasks: [chat]
+    maximum_context_length: 4096
+    data_classification_allowed: [PUBLIC]
+    permitted_regions: [eu]
+    residency_constraints: {data_residency: eu, restricted_approved: false}
+    estimated_input_cost_per_1k_tokens: 0.0
+    estimated_output_cost_per_1k_tokens: 0.0
+    latency_tier: low
+    capability_tier: 5
+    quantization: none
+    gpu_memory_requirement_gb: 12.0
+    maximum_concurrency: 1
+    health_status: HEALTHY
+    fallback_eligible: false
+    simulated: true
+    base_latency_ms: 10.0

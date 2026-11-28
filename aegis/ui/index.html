@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aegis · LLM Control Plane</title>
+<link rel="stylesheet" href="/ui/style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="shield">◈</span><div><strong>AEGIS</strong><small>LLM CONTROL PLANE</small></div></div>
+    <nav id="nav">
+      <button data-tab="overview" class="active">Overview</button>
+      <button data-tab="models">Model Garden</button>
+      <button data-tab="playground">Routing Playground</button>
+      <button data-tab="policy">Policy Simulator</button>
+      <button data-tab="reliability">Reliability Lab</button>
+      <button data-tab="benchmarks">Benchmark Center</button>
+      <button data-tab="gpu">GPU Planner</button>
+      <button data-tab="audit">Audit &amp; Ops</button>
+    </nav>
+    <div class="side-foot">
+      <span class="dot ok"></span> Local mock profile
+      <small>All external providers are simulated unless explicitly enabled</small>
+    </div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <div><h1 id="title">Platform Overview</h1><p id="subtitle">Live state from the Aegis API</p></div>
+      <div class="top-actions">
+        <label>API key <input id="apikey" type="password" value="aegis-operator-demo" autocomplete="off"></label>
+        <button id="refresh" class="ghost">Refresh</button>
+      </div>
+    </header>
+
+    <section id="tab-overview" class="tab active">
+      <div class="cards" id="overview-cards"></div>
+      <div class="grid-2">
+        <div class="panel"><h3>Model distribution</h3><div id="overview-models" class="muted">Loading…</div></div>
+        <div class="panel"><h3>Prometheus snapshot</h3><pre id="overview-metrics" class="small">Loading…</pre></div>
+      </div>
+    </section>
+
+    <section id="tab-models" class="tab">
+      <div class="panel">
+        <div class="panel-head"><h3>Approved Model Garden</h3><span class="muted" id="models-disclaimer"></span></div>
+        <div id="model-table">Loading…</div>
+      </div>
+    </section>
+
+    <section id="tab-playground" class="tab">
+      <div class="grid-2">
+        <form id="route-form" class="panel form">
+          <h3>Submit a synthetic request</h3>
+          <label>Prompt<textarea id="pg-prompt" rows="3">Summarise the quarterly capacity plan.</textarea></label>
+          <div class="row">
+            <label>Classification<select id="pg-class"><option>PUBLIC</option><option>INTERNAL</option><option>CONFIDENTIAL</option><option>RESTRICTED</option></select></label>
+            <label>Task<select id="pg-task"><option>chat</option><option>summary</option><option>reasoning</option><option>classification</option></select></label>
+          </div>
+          <div class="row">
+            <label>Capability<select id="pg-cap"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+            <label>Strategy<select id="pg-strategy"><option>balanced</option><option>lowest_cost</option><option>lowest_latency</option><option>highest_capability</option><option>capacity_aware</option><option>explicit</option></select></label>
+          </div>
+          <div class="row">
+            <label>Region (optional)<input id="pg-region" placeholder="eu or us"></label>
+            <label>Model (optional)<input id="pg-model" placeholder="model_id"></label>
+          </div>
+          <button type="submit">Evaluate &amp; route</button>
+          <p class="muted small">Synthetic prompts only. Sensitive text is never sent to external providers.</p>
+        </form>
+        <div class="panel"><h3>Decision</h3><pre id="pg-result" class="result">No request yet.</pre></div>
+      </div>
+    </section>
+
+    <section id="tab-policy" class="tab">
+      <div class="panel">
+        <h3>Policy decision matrix</h3>
+        <div class="scroll"><table>
+          <thead><tr><th>Classification</th><th>Allowed environments</th><th>Enforced rule</th></tr></thead>
+          <tbody>
+            <tr><td>PUBLIC</td><td>On-prem, private cloud, regional, hyperscaler, mock</td><td>Approved + healthy + region</td></tr>
+            <tr><td>INTERNAL</td><td>On-prem, private cloud, regional, mock</td><td>No hyperscaler route</td></tr>
+            <tr><td>CONFIDENTIAL</td><td>On-prem, private cloud, mock</td><td>No regional or hyperscaler route</td></tr>
+            <tr><td>RESTRICTED</td><td>On-prem enclave only</td><td>Explicit restricted_approved flag; fail closed otherwise</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="panel"><h3>Run a policy simulation</h3>
+        <div class="row">
+          <label>Classification<select id="pol-class"><option>PUBLIC</option><option>INTERNAL</option><option>CONFIDENTIAL</option><option>RESTRICTED</option></select></label>
+          <label>Region<input id="pol-region" placeholder="eu"></label>
+          <label>Model<input id="pol-model" placeholder="optional"></label>
+          <button id="pol-run">Evaluate</button>
+        </div>
+        <pre id="pol-result" class="result">No simulation yet.</pre>
+      </div>
+    </section>
+
+    <section id="tab-reliability" class="tab">
+      <div class="grid-2">
+        <form id="inject-form" class="panel form">
+          <h3>Failure injection</h3>
+          <label>Primary model<select id="inj-model"></select></label>
+          <label>Failure mode<select id="inj-mode"><option>error</option><option>timeout</option><option>rate_limit</option><option>capacity</option><option>none</option></select></label>
+          <label>Calls affected (0 = until reset)<input id="inj-calls" type="number" value="1" min="0"></label>
+          <button type="submit">Inject</button>
+          <button type="button" id="inj-reset" class="ghost">Reset all</button>
+        </form>
+        <div class="panel"><h3>Provider &amp; breaker state</h3><pre id="rel-state" class="result">Loading…</pre></div>
+      </div>
+    </section>
+
+    <section id="tab-benchmarks" class="tab">
+      <div class="panel">
+        <h3>Real benchmark reports</h3>
+        <p class="muted">Results are generated by <code>benchmarks/runner.py</code> against this API. No numbers are rendered unless a report file exists.</p>
+        <div id="bench-list">Loading…</div>
+      </div>
+    </section>
+
+    <section id="tab-gpu" class="tab">
+      <div class="grid-2">
+        <form id="gpu-form" class="panel form">
+          <h3>VRAM / KV-cache estimator</h3>
+          <div class="row"><label>Parameters (B)<input id="gpu-params" type="number" value="3" step="0.1"></label><label>Precision<select id="gpu-precision"><option>fp16</option><option>fp8</option><option>int8</option><option>int4</option></select></label></div>
+          <div class="row"><label>Context<input id="gpu-ctx" type="number" value="4096"></label><label>Concurrency<input id="gpu-conc" type="number" value="4"></label></div>
+          <div class="row"><label>VRAM (GB)<input id="gpu-vram" type="number" value="4"></label><label>KV heads<input id="gpu-kvh" type="number" value="8"></label></div>
+          <button type="submit">Estimate</button>
+        </form>
+        <div class="panel"><h3>Estimate (theoretical)</h3><pre id="gpu-result" class="result">No estimate yet.</pre></div>
+      </div>
+    </section>
+
+    <section id="tab-audit" class="tab">
+      <div class="panel"><h3>Recent sanitised audit events</h3><div id="audit-list">Loading…</div></div>
+    </section>
+  </main>
+</div>
+<script src="/ui/app.js"></script>
+</body>
+</html>

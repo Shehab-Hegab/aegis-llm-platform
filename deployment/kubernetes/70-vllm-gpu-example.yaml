@@ -1,0 +1,38 @@
+# GPU-aware example. Requires a GPU node with the NVIDIA device plugin.
+# SIMULATED models in the local profile do NOT need this manifest.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aegis-vllm
+  namespace: aegis
+  labels: {app: aegis-vllm, workload: real-inference}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: aegis-vllm}
+  template:
+    metadata:
+      labels: {app: aegis-vllm}
+    spec:
+      nodeSelector:
+        accelerator: nvidia
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule
+      containers:
+        - name: vllm
+          image: vllm/vllm-openai:v0.6.6.post1
+          args:
+            - --model=Qwen/Qwen2.5-3B-Instruct
+            - --quantization=awq
+            - --max-model-len=8192
+            - --gpu-memory-utilization=0.85
+          ports: [{containerPort: 8000, name: http}]
+          resources:
+            limits: {nvidia.com/gpu: "1"}
+            requests: {cpu: "2", memory: "8Gi"}
+          readinessProbe:
+            httpGet: {path: /health, port: http}
+            initialDelaySeconds: 60
+            periodSeconds: 15

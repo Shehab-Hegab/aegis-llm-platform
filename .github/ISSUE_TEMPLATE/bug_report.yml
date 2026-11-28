@@ -1,0 +1,19 @@
+name: Bug report
+description: Report a reproducible problem
+labels: [bug]
+body:
+  - type: input
+    id: command
+    attributes: {label: Command executed, placeholder: "python -m pytest -q"}
+    validations: {required: true}
+  - type: textarea
+    id: actual
+    attributes: {label: Actual behaviour, description: Include reason codes where applicable}
+    validations: {required: true}
+  - type: textarea
+    id: expected
+    attributes: {label: Expected behaviour}
+    validations: {required: true}
+  - type: input
+    id: environment
+    attributes: {label: OS / Python / profile}

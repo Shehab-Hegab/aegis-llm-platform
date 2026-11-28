@@ -1,0 +1,14 @@
+# Phase-2 scoring weights; normalised to sum to 1 at load time.
+# Higher final score is better. Penalties are normalised to [0, 1].
+weights:
+  cost: 0.35
+  latency: 0.30
+  capacity: 0.15
+  capability: 0.20
+strategies:
+  lowest_cost: Sort eligible deployments by illustrative cost, then model_id.
+  lowest_latency: Sort by latency tier value (low=0.2, medium=0.5, high=0.9), then model_id.
+  highest_capability: Sort by descending capability tier, then model_id.
+  balanced: Weighted score = 1 - (cost*norm_cost + latency*norm_latency + capacity*penalty + capability*norm_capability).
+  capacity_aware: Prefer highest available capacity ratio, then balanced score.
+  explicit: Use only the client-requested approved model (still policy-filtered).

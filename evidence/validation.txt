@@ -1,0 +1,18 @@
+PASS yaml:model_catalog.yaml
+PASS yaml:data_classification.yaml
+PASS yaml:tenants.yaml
+PASS yaml:routing_rules.yaml
+PASS litellm config generated
+PASS litellm config parses
+PASS litellm has env refs
+PASS litellm has no literal keys
+PASS exists:README.md
+PASS exists:docs/environment_assessment.md
+PASS exists:docs/architecture/system_design.md
+PASS exists:docs/implementation_status.md
+PASS exists:docs/interview/honest_project_scope.md
+PASS exists:evidence/benchmark_reports
+PASS exists:evidence/test_reports
+PASS real benchmark reports exist (2 found)
+PASS report has samples:baseline-highest-capability-20261128T031311Z.json
+PASS report has samples:tuned-lowest-latency-20261128T031315Z.json

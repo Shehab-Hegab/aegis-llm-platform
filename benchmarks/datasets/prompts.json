@@ -1,0 +1,11 @@
+{
+  "short": [
+    "Summarise the release notes in one sentence.",
+    "Classify this ticket as billing or technical.",
+    "What is the capital of France?"
+  ],
+  "long": [
+    "Explain the trade-offs between int8 and fp16 quantization for a 7B parameter model serving 32 concurrent requests with an 8k context window, including KV-cache sizing and expected TTFT impact.",
+    "Describe a policy-safe fallback design for a confidential workload when the primary on-premise deployment becomes unhealthy, and explain why routing to a regional provider would violate residency rules."
+  ]
+}

@@ -1,0 +1,14 @@
+# Demonstration tenant registry. "*" still respects all other policy checks.
+tenants:
+  acme-retail:
+    allowed_regions: [eu, us]
+    allowed_data_classes: [PUBLIC, INTERNAL, CONFIDENTIAL]
+    allowed_models: ["*"]
+  health-north:
+    allowed_regions: [eu]
+    allowed_data_classes: [PUBLIC, INTERNAL, CONFIDENTIAL, RESTRICTED]
+    allowed_models: ["*"]
+  sandbox:
+    allowed_regions: [us]
+    allowed_data_classes: [PUBLIC, INTERNAL]
+    allowed_models: [mock-echo, mock-slow]

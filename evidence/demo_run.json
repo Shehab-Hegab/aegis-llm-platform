@@ -1,0 +1,83 @@
+{
+  "generated_at": "2026-11-28T03:15:55.328942+00:00",
+  "url": "http://127.0.0.1:8011",
+  "note": "All prompts are synthetic. All local providers are simulated.",
+  "health": {
+    "status": "UP",
+    "version": "0.1.0",
+    "policy_version": "1.2.0",
+    "demo_keys_active": true,
+    "model_count": 10,
+    "approved_count": 7
+  },
+  "steps": [
+    {
+      "step": "public-route",
+      "expected": "allow",
+      "http_status": 200,
+      "reason_code": null,
+      "selected_model": "onprem-llama31-8b",
+      "environment": "ON_PREMISE",
+      "fallback_used": false,
+      "simulated": true,
+      "passed": true
+    },
+    {
+      "step": "internal-route",
+      "expected": "allow",
+      "http_status": 200,
+      "reason_code": null,
+      "selected_model": "onprem-llama31-8b",
+      "environment": "ON_PREMISE",
+      "fallback_used": false,
+      "simulated": true,
+      "passed": true
+    },
+    {
+      "step": "confidential-route",
+      "expected": "allow",
+      "http_status": 200,
+      "reason_code": null,
+      "selected_model": "onprem-llama31-8b",
+      "environment": "ON_PREMISE",
+      "fallback_used": false,
+      "simulated": true,
+      "passed": true
+    },
+    {
+      "step": "restricted-blocked",
+      "expected": "deny",
+      "http_status": 422,
+      "reason_code": "TENANT_CLASS_DENIED",
+      "selected_model": null,
+      "environment": null,
+      "fallback_used": null,
+      "simulated": null,
+      "passed": true
+    },
+    {
+      "step": "restricted-enclave",
+      "expected": "allow",
+      "http_status": 200,
+      "reason_code": null,
+      "selected_model": "onprem-restricted-mistral",
+      "environment": "ON_PREMISE",
+      "fallback_used": false,
+      "simulated": true,
+      "passed": true
+    },
+    {
+      "step": "safe-fallback",
+      "expected": "allow",
+      "http_status": 200,
+      "reason_code": null,
+      "selected_model": "mock-slow",
+      "environment": "MOCK",
+      "fallback_used": true,
+      "simulated": true,
+      "passed": true
+    }
+  ],
+  "passed": 6,
+  "total": 6
+}

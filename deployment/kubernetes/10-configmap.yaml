@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: aegis-config
+  namespace: aegis
+data:
+  AEGIS_HOST: "0.0.0.0"
+  AEGIS_PORT: "8000"
+  AEGIS_RATE_LIMIT_RPM: "120"
+  README: |
+    Mount policy files from a ConfigMap generated from policies/*.yaml.
+    Secrets are referenced via aegis-api-secret; never commit credentials.
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: aegis-api-secret
+  namespace: aegis
+type: Opaque
+stringData:
+  AEGIS_API_KEYS: '{"aegis-admin-demo":{"role":"admin","tenant":"acme-retail"},"aegis-client-demo":{"role":"client","tenant":"acme-retail"}}'

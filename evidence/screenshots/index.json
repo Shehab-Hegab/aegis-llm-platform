@@ -1,0 +1,15 @@
+{
+  "method": "Playwright + local Chrome, headless, 1440x900, real running API",
+  "url": "http://127.0.0.1:8011",
+  "captured": [
+    "01-platform-overview.png",
+    "02-model-garden.png",
+    "03-routing-playground-confidential.png",
+    "04-routing-playground-public.png",
+    "05-policy-simulator.png",
+    "06-reliability-lab.png",
+    "07-benchmark-center.png",
+    "08-gpu-planner.png"
+  ],
+  "note": "Screenshots show real API responses; benchmark and TTFT values are simulated-labelled."
+}
