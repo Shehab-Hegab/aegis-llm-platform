@@ -15,6 +15,8 @@ Aegis instance. Nothing is hand-drawn or invented.
 | `evidence/screenshots/06-reliability-lab.png` | Live failure-injection and circuit-breaker state |
 | `evidence/screenshots/07-benchmark-center.png` | Benchmark Center rendering structured summaries returned by `/benchmarks` |
 | `evidence/screenshots/08-gpu-planner.png` | Live VRAM/KV-cache estimate from `/gpu/estimate` |
+| `evidence/screenshots/09-prometheus-targets.png` | Real Prometheus 2.54.1 target `aegis-api` **UP** at `127.0.0.1:8011/metrics` |
+| `evidence/screenshots/10-grafana-dashboard.png` | Grafana 11.2.0 rendering the provisioned dashboard with real stat and time-series panels |
 
 Method recorded in `evidence/screenshots/index.json`.
 
@@ -45,6 +47,17 @@ Each JSON includes `system` metadata (Python, platform, GPU, git commit, timesta
 - `evidence/demo_run.json` — 6/6 deterministic demo scenarios passed (public, internal,
   confidential, restricted blocked, restricted enclave, safe fallback)
 - `evidence/metrics_snapshot.txt` — 102 real Prometheus sample lines after traffic
+
+## Readiness checklist (2026-11-29)
+
+- `evidence/readiness_checks.json` — 5/5 executable checks passed: real LiteLLM
+  gateway request, two-model routing, model failure + fallback, sensitive-data
+  block, benchmark evidence. Full per-criterion status in
+  `docs/interview/readiness_matrix.md`.
+- `evidence/compose_config.yaml` — Docker Compose v2.29.7 `config` output; the
+  compose file parses and interpolates correctly (daemon not available).
+- `evidence/kubernetes_validation.txt` — `kubeconform -strict`: 9 resources
+  valid, 0 invalid (no live cluster).
 
 ## CI
 

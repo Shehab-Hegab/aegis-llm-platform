@@ -1,0 +1,30 @@
+name: aegis-llm-platform
+services:
+  api:
+    build:
+      context: H:\My-Companies\SDG-Group\aegis-llm-platform
+      dockerfile: deployment/docker/Dockerfile
+    environment:
+      AEGIS_API_KEYS: '{"aegis-admin-demo":{"role":"admin","tenant":"acme-retail"},"aegis-client-demo":{"role":"client","tenant":"acme-retail"}}'
+      AEGIS_HOST: 0.0.0.0
+      AEGIS_ROOT: /app
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')
+      timeout: 3s
+      interval: 30s
+      retries: 3
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        target: 8000
+        published: "8000"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: H:\My-Companies\SDG-Group\aegis-llm-platform\evidence
+        target: /app/evidence

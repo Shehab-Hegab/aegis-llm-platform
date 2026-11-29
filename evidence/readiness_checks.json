@@ -1,0 +1,62 @@
+{
+  "timestamp": "2026-11-29T19:12:42.906192+00:00",
+  "api": "http://127.0.0.1:8011",
+  "gateway": "http://127.0.0.1:4000",
+  "checks": [
+    {
+      "check": "gateway_real_request",
+      "passed": true,
+      "detail": "LiteLLM proxy -> Aegis API -> model onprem-llama31-8b",
+      "evidence": {
+        "status": 200,
+        "model": "onprem-llama31-8b"
+      }
+    },
+    {
+      "check": "routing_between_two_models",
+      "passed": true,
+      "detail": "models used: ['onprem-qwen25-3b', 'onprem-llama31-8b']",
+      "evidence": [
+        "onprem-qwen25-3b",
+        "onprem-llama31-8b"
+      ]
+    },
+    {
+      "check": "model_failure_test",
+      "passed": true,
+      "detail": "primary failed, fallback model=mock-slow, fallback_used=True",
+      "evidence": {
+        "status": 200,
+        "model": "mock-slow",
+        "fallback_used": true
+      }
+    },
+    {
+      "check": "sensitive_routing_blocked",
+      "passed": true,
+      "detail": "status=422, reason=TENANT_CLASS_DENIED",
+      "evidence": "TENANT_CLASS_DENIED"
+    },
+    {
+      "check": "benchmark_evidence",
+      "passed": true,
+      "detail": "2 real reports",
+      "evidence": [
+        {
+          "file": "baseline-highest-capability-20261128T035351Z.json",
+          "successful": 40,
+          "requests": 40,
+          "p95_ms": 36.475
+        },
+        {
+          "file": "tuned-lowest-latency-20261128T035355Z.json",
+          "successful": 40,
+          "requests": 40,
+          "p95_ms": 18.688
+        }
+      ]
+    }
+  ],
+  "passed": 5,
+  "total": 5
+}

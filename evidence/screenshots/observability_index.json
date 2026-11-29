@@ -1,0 +1,9 @@
+{
+  "method": "Prometheus 2.54.1 + Grafana 11.2.0 binaries, headless Chrome",
+  "prometheus_target": "http://127.0.0.1:9090/targets",
+  "grafana_dashboard": "/d/aegis-overview/aegis-e28094-platform-overview",
+  "captured": [
+    "09-prometheus-targets.png",
+    "10-grafana-dashboard.png"
+  ]
+}

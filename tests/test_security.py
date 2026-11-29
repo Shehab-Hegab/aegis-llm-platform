@@ -56,6 +56,9 @@ def test_generated_litellm_config_has_no_credentials() -> None:
     assert "os.environ/" in text
     assert "sk-" not in text
     assert config["litellm_settings"]["callbacks"] == ["prometheus"]
+    assert config["litellm_settings"]["cache"] is False  # no Redis in local profile
+    for entry in config["model_list"]:
+        assert entry["model_info"]["tier"] in {"free", "paid"}
     assert config["router_settings"]["enable_tag_filtering"] is True
 
 

@@ -188,10 +188,15 @@ python -m mypy aegis --ignore-missing-imports
 python scripts/validate_repo.py
 ```
 
-Latest local results: **87 passed** (89% coverage), ruff clean, mypy clean
+Latest local results: **90 passed** (89% coverage), ruff clean, mypy clean
 (19 files), bandit clean, validation 18/18. Full logs in `evidence/test_reports/`.
-The second-pass bug hunt and all 17 fixed defects are documented in
-`docs/quality/qa_report.md`.
+The bug hunts and all 20 fixed defects are documented in `docs/quality/qa_report.md`.
+
+An honest criterion-by-criterion status for CV/interview use is in
+`docs/interview/readiness_matrix.md`: gateway request, two-model routing,
+failure/fallback, residency block, Grafana rendering and benchmark explanation
+are **verified here**; real vLLM, `docker compose up` and live Kubernetes apply
+require external infrastructure and are clearly marked as such.
 
 ## 14. Known limitations / honest scope
 

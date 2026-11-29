@@ -13,10 +13,11 @@ model_list:
     tags:
     - mock
     - aegis-governed
+    - capability-1
   model_info:
     id: mock-echo
     max_input_tokens: 4096
-    tier: capability-1
+    tier: free
 - model_name: mock-slow
   litellm_params:
     model: openai/mock-slow
@@ -26,10 +27,11 @@ model_list:
     tags:
     - mock
     - aegis-governed
+    - capability-1
   model_info:
     id: mock-slow
     max_input_tokens: 4096
-    tier: capability-1
+    tier: free
 - model_name: onprem-llama31-8b
   litellm_params:
     model: openai/onprem-llama31-8b
@@ -39,10 +41,11 @@ model_list:
     tags:
     - on_premise
     - aegis-governed
+    - capability-4
   model_info:
     id: onprem-llama31-8b
     max_input_tokens: 8192
-    tier: capability-4
+    tier: paid
 - model_name: onprem-qwen25-3b
   litellm_params:
     model: openai/onprem-qwen25-3b
@@ -52,10 +55,11 @@ model_list:
     tags:
     - on_premise
     - aegis-governed
+    - capability-2
   model_info:
     id: onprem-qwen25-3b
     max_input_tokens: 32768
-    tier: capability-2
+    tier: paid
 - model_name: onprem-restricted-mistral
   litellm_params:
     model: openai/onprem-restricted-mistral
@@ -65,10 +69,11 @@ model_list:
     tags:
     - on_premise
     - aegis-governed
+    - capability-3
   model_info:
     id: onprem-restricted-mistral
     max_input_tokens: 8192
-    tier: capability-3
+    tier: paid
 - model_name: private-gpt4o-mini
   litellm_params:
     model: openai/private-gpt4o-mini
@@ -78,10 +83,11 @@ model_list:
     tags:
     - private_cloud
     - aegis-governed
+    - capability-4
   model_info:
     id: private-gpt4o-mini
     max_input_tokens: 128000
-    tier: capability-4
+    tier: paid
 - model_name: regional-claude-haiku
   litellm_params:
     model: openai/regional-claude-haiku
@@ -91,10 +97,11 @@ model_list:
     tags:
     - regional_provider
     - aegis-governed
+    - capability-4
   model_info:
     id: regional-claude-haiku
     max_input_tokens: 200000
-    tier: capability-4
+    tier: paid
 router_settings:
   routing_strategy: usage-based-routing-v2
   enable_tag_filtering: true
@@ -104,6 +111,6 @@ router_settings:
 litellm_settings:
   callbacks:
   - prometheus
-  cache: true
+  cache: false
   drop_params: true
   request_timeout: 30

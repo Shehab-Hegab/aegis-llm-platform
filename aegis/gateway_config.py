@@ -40,12 +40,21 @@ def build_config(registry: ModelRegistry) -> dict[str, object]:
                     "api_base": f"os.environ/AEGIS_UPSTREAM_BASE__{safe_id}",
                     "api_key": f"os.environ/AEGIS_UPSTREAM_KEY__{safe_id}",
                     "max_tokens": model.maximum_context_length,
-                    "tags": [model.deployment_environment.value.lower(), "aegis-governed"],
+                    "tags": [
+                        model.deployment_environment.value.lower(),
+                        "aegis-governed",
+                        f"capability-{model.capability_tier}",
+                    ],
                 },
                 "model_info": {
                     "id": model.model_id,
                     "max_input_tokens": model.maximum_context_length,
-                    "tier": f"capability-{model.capability_tier}",
+                    # LiteLLM only accepts 'free' or 'paid' here.
+                    "tier": "free"
+                    if model.estimated_input_cost_per_1k_tokens
+                    + model.estimated_output_cost_per_1k_tokens
+                    == 0
+                    else "paid",
                 },
             }
         )
@@ -60,7 +69,9 @@ def build_config(registry: ModelRegistry) -> dict[str, object]:
         },
         "litellm_settings": {
             "callbacks": ["prometheus"],
-            "cache": True,
+            # Redis is optional; enabling cache without a Redis host prevents
+            # LiteLLM from starting in the local profile.
+            "cache": False,
             "drop_params": True,
             "request_timeout": 30,
         },

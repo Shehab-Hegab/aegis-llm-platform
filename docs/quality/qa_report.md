@@ -27,11 +27,26 @@ every reproduced defect and re-ran the full matrix.
 | 16 | `tenant_id` in request body looked overridable | body `tenant_id: health-north` | field existed without explanation | documented as ignored; test proves tenant comes from API key | `test_body_tenant_cannot_override_api_key_tenant` |
 | 17 | favicon 404 noise in browser console | browser log | no icon declared | `<link rel="icon" href="data:,">` | live screenshot re-capture |
 
+## Third pass — readiness checklist defects (2026-11-29)
+
+Running the actual interview checklist exposed three more real issues that unit
+tests had missed:
+
+| Defect | Reproduction | Fix | Test / evidence |
+| --- | --- | --- | --- |
+| Aegis API only accepted `X-API-Key`, so an OpenAI-compatible gateway could not authenticate | LiteLLM forwarded `Authorization: Bearer …` → 401 | Accept Bearer tokens as well; `X-API-Key` still takes precedence | `tests/test_gateway_auth.py` (3 tests) |
+| Generated LiteLLM config enabled cache without Redis → proxy could not start | `litellm --config config/litellm.generated.yaml` | `cache: false` by default in generator | `test_generated_litellm_config_has_no_credentials` |
+| `model_info.tier: capability-N` is invalid for LiteLLM (`free`/`paid` only) → all deployments skipped | same run, 7 validation errors | capability moved to `tags`, tier derived from cost | same test asserts tier in {free,paid}; live gateway request now works |
+
+Also documented for interview use: this LiteLLM build returns `null` when
+`max_tokens` is omitted from the request; `scripts/readiness_check.py` always
+sends it.
+
 ## Final verification matrix
 
 | Check | Result |
 | --- | --- |
-| `python -m pytest -q --cov=aegis --cov-report=term-missing` | **87 passed**, 89% coverage |
+| `python -m pytest -q --cov=aegis --cov-report=term-missing` | **90 passed**, 89% coverage |
 | `python -m ruff check aegis tests benchmarks scripts` | clean |
 | `python -m mypy aegis --ignore-missing-imports` | clean (19 files) |
 | `python -m bandit -q -r aegis` | no findings |

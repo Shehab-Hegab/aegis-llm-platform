@@ -96,11 +96,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return await call_next(request)
 
     def principal(
-        x_api_key: str | None = Header(default=None, alias="X-API-Key")
+        x_api_key: str | None = Header(default=None, alias="X-API-Key"),
+        authorization: str | None = Header(default=None, alias="Authorization"),
     ) -> ApiKey:
-        if not x_api_key:
-            raise HTTPException(status_code=401, detail="X-API-Key header required")
-        key = platform.settings.api_keys.get(x_api_key)
+        # OpenAI-compatible gateways (e.g. LiteLLM) send Authorization: Bearer.
+        supplied = x_api_key
+        if not supplied and authorization:
+            parts = authorization.split(" ", 1)
+            if len(parts) == 2 and parts[0].lower() == "bearer":
+                supplied = parts[1].strip()
+        if not supplied:
+            raise HTTPException(status_code=401, detail="X-API-Key or Bearer token required")
+        key = platform.settings.api_keys.get(supplied)
         if key is None:
             raise HTTPException(status_code=401, detail="invalid API key")
         platform.check_rate_limit(key)
